@@ -68,17 +68,75 @@ const defs = `
     <radialGradient id="lamp"><stop offset="0" stop-color="#ffe0a8"/><stop offset=".25" stop-color="#ffc77a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient>
   </defs>`;
 
-/* сама Обитель — монастырь на вершине */
+/* сама Обитель — монастырь на вершине: скала, стена, колокольня и храмы с луковками */
 function monastery(x, y, k = 1) {
-  const win = (wx, wy, ww = 5, wh = 8) => `<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="#ffd89a" filter="url(#glow)"/>`;
+  const C = { lit: '#7d5ca8', mid: '#5f4389', shade: '#432c63', roof: '#2f1d4a', rim: '#f5b08a', glass: '#ffd89a' };
+  const arch = (wx, wy, w, h, fill = C.glass, glow = true) =>
+    `<path d="M${wx} ${wy + h}V${wy + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${wy + h}Z" fill="${fill}"${glow ? ' filter="url(#glow)"' : ''}/>`;
+  // объём: светлая грань слева, тень справа
+  const block = (x1, x2, y1, y2, split = 0.58) => {
+    const m = x1 + (x2 - x1) * split;
+    return `<rect x="${x1}" y="${y1}" width="${m - x1}" height="${y2 - y1}" fill="${C.lit}"/>` +
+      `<rect x="${m}" y="${y1}" width="${x2 - m}" height="${y2 - y1}" fill="${C.shade}"/>` +
+      `<line x1="${x1 + 0.6}" y1="${y1}" x2="${x1 + 0.6}" y2="${y2}" stroke="${C.rim}" stroke-width="1.2" opacity=".55"/>`;
+  };
+  // луковичный купол на барабане
+  const dome = (cx, base, w, h, spire = 10) => {
+    const r = w / 2;
+    return `<path d="M${cx - r} ${base}C${cx - r * 1.45} ${base - h * 0.35} ${cx - r * 0.55} ${base - h * 0.7} ${cx} ${base - h}` +
+      `C${cx + r * 0.55} ${base - h * 0.7} ${cx + r * 1.45} ${base - h * 0.35} ${cx + r} ${base}Z" fill="${C.roof}"/>` +
+      `<path d="M${cx - r} ${base}C${cx - r * 1.45} ${base - h * 0.35} ${cx - r * 0.55} ${base - h * 0.7} ${cx} ${base - h}` +
+      `C${cx - r * 0.2} ${base - h * 0.62} ${cx - r * 0.55} ${base - h * 0.3} ${cx - r * 0.35} ${base}Z" fill="#6c4d96"/>` +
+      `<path d="M${cx - r} ${base}C${cx - r * 1.45} ${base - h * 0.35} ${cx - r * 0.55} ${base - h * 0.7} ${cx} ${base - h}" fill="none" stroke="${C.rim}" stroke-width="1.2" opacity=".7"/>` +
+      `<line x1="${cx}" y1="${base - h}" x2="${cx}" y2="${base - h - spire}" stroke="${C.roof}" stroke-width="1.6"/>` +
+      `<line x1="${cx - 3}" y1="${base - h - spire * 0.6}" x2="${cx + 3}" y2="${base - h - spire * 0.6}" stroke="${C.roof}" stroke-width="1.4"/>`;
+  };
+
   return `<g transform="translate(${x} ${y}) scale(${k})">
-    <polygon points="-10,-128 10,-128 70,-420 -70,-420" fill="url(#beam)" opacity=".5"/>
-    <polygon points="-78,14 78,14 62,-6 -62,-6" fill="#3b2658"/>
-    <rect x="-56" y="-40" width="36" height="36" fill="#5b3c7d"/><polygon points="-60,-40 -38,-60 -16,-40" fill="#35214f"/>
-    <rect x="18" y="-46" width="40" height="42" fill="#5b3c7d"/><path d="M16 -46 Q38 -80 60 -46Z" fill="#35214f"/>
-    <rect x="-16" y="-86" width="32" height="82" fill="#6a4890"/><polygon points="-20,-86 0,-120 20,-86" fill="#35214f"/>
-    <line x1="0" y1="-120" x2="0" y2="-136" stroke="#35214f" stroke-width="3"/><circle cx="0" cy="-138" r="3" fill="#ffd89a" filter="url(#glow)"/>
-    ${win(-3, -72, 6, 12)}${win(-3, -46, 6, 10)}${win(-46, -28)}${win(-32, -28)}${win(28, -30)}${win(44, -30)}
+    <polygon points="-14,-150 14,-150 80,-470 -80,-470" fill="url(#beam)" opacity=".45"/>
+    <ellipse cx="0" cy="-58" rx="130" ry="80" fill="url(#lamp)" opacity=".28"/>
+
+    <!-- скала -->
+    <polygon points="-104,26 -74,2 -40,-6 0,-10 46,-6 78,4 106,28 62,44 0,50 -64,42" fill="#3a2656"/>
+    <polygon points="-74,2 -40,-6 0,-10 -8,14 -62,20 -104,26" fill="#6a4b8c"/>
+    <polygon points="0,-10 46,-6 78,4 106,28 44,24 -8,14" fill="#4a3168"/>
+    <polygon points="-62,20 -8,14 44,24 0,50 -64,42 -104,26" fill="#2c1d45"/>
+    <polyline points="-104,26 -74,2 -40,-6 0,-10" fill="none" stroke="${C.rim}" stroke-width="1.4" opacity=".6"/>
+
+
+    <!-- стена с арками -->
+    <rect x="-80" y="-24" width="164" height="20" fill="${C.mid}"/>
+    <rect x="-80" y="-27" width="164" height="4" fill="${C.roof}"/>
+    ${[-70, -52, 24, 42, 60].map((ax) => arch(ax, -19, 8, 13, '#2a1b40', false)).join('')}
+    ${[-70, -52, 24, 42, 60].map((ax) => arch(ax + 2, -16, 4, 9, C.glass, true)).join('')}
+
+    <!-- левая часовня со скатной крышей -->
+    ${block(-72, -38, -60, -27)}
+    <polygon points="-77,-60 -55,-84 -33,-60" fill="${C.roof}"/>
+    <polyline points="-77,-60 -55,-84" fill="none" stroke="${C.rim}" stroke-width="1.2" opacity=".6"/>
+    <line x1="-55" y1="-84" x2="-55" y2="-94" stroke="${C.roof}" stroke-width="1.6"/><line x1="-58" y1="-90" x2="-52" y2="-90" stroke="${C.roof}" stroke-width="1.4"/>
+    ${arch(-59, -52, 8, 16)}
+
+    <!-- правый храм с куполом -->
+    ${block(18, 60, -64, -27)}
+    <polygon points="14,-64 39,-72 64,-64" fill="${C.roof}"/>
+    ${block(30, 48, -84, -70, 0.55)}
+    ${dome(39, -84, 22, 28, 12)}
+    ${arch(24, -56, 7, 16)}${arch(40, -56, 7, 16)}${arch(36, -81, 6, 9)}
+
+    <!-- колокольня -->
+    ${block(-14, 14, -76, -27)}
+    ${block(-10, 10, -108, -76)}
+    <rect x="-16" y="-79" width="32" height="4" fill="${C.roof}"/>
+    <rect x="-12" y="-111" width="24" height="4" fill="${C.roof}"/>
+    ${block(-6, 6, -122, -110, 0.5)}
+    ${dome(0, -122, 15, 24, 14)}
+    <circle cx="0" cy="-163" r="3" fill="${C.glass}" filter="url(#glow)"/>
+    ${arch(-5, -103, 10, 20)}
+    <line x1="0" y1="-98" x2="0" y2="-83" stroke="${C.roof}" stroke-width="1.2"/>
+    ${arch(-4, -66, 8, 13)}
+    <path d="M-7 -4V-20a7 7 0 0 1 14 0V-4Z" fill="${C.glass}" filter="url(#glow)"/>
+    <path d="M-7 -4V-20a7 7 0 0 1 14 0V-4Z" fill="none" stroke="${C.roof}" stroke-width="1.6"/>
   </g>`;
 }
 
