@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obitel — a game where you discover yourself</title>
+  <meta name="description" content="Obitel is a card journey game on your phone. Draw cards, answer through real-life objects, and seven guides turn your answers into insights for a book about you.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Тексты подставляются из content.js (EN по умолчанию, RU по кнопке) -->
+
+  <!-- ── FIRST SCREEN: parallax landscape ── -->
+  <section class="scene" id="top">
+    <nav class="nav">
+      <div class="nav__side">
+        <a href="#about" data-i18n="nav.about"></a>
+        <a href="#houses" data-i18n="nav.houses"></a>
+      </div>
+      <a class="nav__logo" href="#top" aria-label="Obitel">
+        <svg viewBox="0 0 40 40"><path d="M20 4 36 34H4Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 16 28 31H12Z" fill="currentColor"/></svg>
+      </a>
+      <div class="nav__side nav__side--right">
+        <div class="lang" role="group" aria-label="Language">
+          <button data-lang="en" aria-pressed="true">EN</button>
+          <button data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="nav__btn js-play" target="_blank" rel="noopener" data-i18n="nav.play"></a>
+      </div>
+    </nav>
+
+    <div class="layer layer--sky" data-depth="0"><i class="sun"></i><div class="stars"></div></div>
+    <svg class="layer" data-depth="0.08" data-scroll="0.15" id="l-far"  viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
+    <svg class="layer layer--clouds" data-depth="0.14" data-scroll="0.25" id="l-clouds" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
+
+    <div class="title layer" data-depth="0.18" data-scroll="0.55">
+      <h1 data-i18n="hero.title"></h1>
+      <p data-i18n="hero.sub"></p>
+    </div>
+
+    <svg class="layer" data-depth="0.26" data-scroll="0.3"  id="l-mid"  viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
+    <svg class="layer" data-depth="0.5"  data-scroll="0.12" id="l-near" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
+    <svg class="layer" data-depth="0.7"  data-scroll="0"    id="l-front" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
+
+    <a class="scene__cta js-play" target="_blank" rel="noopener" data-i18n="hero.cta"></a>
+    <a class="scroll-hint" href="#about"><span></span><em data-i18n="hero.scroll"></em></a>
+  </section>
+
+  <main>
+    <!-- ── 01 ABOUT ── -->
+    <section class="sec about" id="about">
+      <p class="kicker" data-i18n="about.kicker"></p>
+      <h2 class="h2" data-i18n="about.h2"></h2>
+      <p class="lead" data-i18n="about.lead"></p>
+      <div class="stats" data-render="stats"></div>
+      <div class="essence">
+        <h3 class="essence__title" data-i18n="about.essenceTitle"></h3>
+        <div class="essence__text" data-render="essence"></div>
+      </div>
+    </section>
+
+    <!-- ── 02 FIRST MINUTES ── -->
+    <section class="sec start" id="start">
+      <p class="kicker" data-i18n="start.kicker"></p>
+      <h2 class="h2" data-i18n="start.h2"></h2>
+      <ol class="steps" data-render="steps"></ol>
+    </section>
+
+    <!-- ── 03 MECHANICS ── -->
+    <section class="sec mech" id="how">
+      <p class="kicker" data-i18n="mech.kicker"></p>
+      <h2 class="h2" data-i18n="mech.h2"></h2>
+
+      <article class="mcard">
+        <div class="mcard__head">
+          <p class="mcard__label" data-i18n="mech.cards.label"></p>
+          <h3 class="mcard__title" data-i18n="mech.cards.title"></h3>
+        </div>
+        <div class="mcard__body">
+          <div class="mcard__text" data-render="cardsText"></div>
+          <div class="parts" data-render="parts"></div>
+          <p class="note" data-i18n="mech.cards.note"></p>
+        </div>
+      </article>
+
+      <article class="mcard">
+        <div class="mcard__head">
+          <p class="mcard__label" data-i18n="mech.insights.label"></p>
+          <h3 class="mcard__title" data-i18n="mech.insights.title"></h3>
+        </div>
+        <div class="mcard__body">
+          <p class="mcard__text" data-i18n="mech.insights.text"></p>
+          <div class="insight">
+            <ul class="dots" data-render="insights"></ul>
+            <figure class="polaroid" aria-hidden="true">
+              <div class="polaroid__img"><img src="assets/heroes/ever-1.webp" alt=""></div>
+              <figcaption data-i18n="mech.insights.quote"></figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="mcard mcard--soon">
+        <div class="mcard__head">
+          <p class="mcard__label" data-i18n="mech.story.label"></p>
+          <h3 class="mcard__title"><span data-i18n="mech.story.title"></span> <em class="soon" data-i18n="mech.soon"></em></h3>
+        </div>
+        <div class="mcard__body">
+          <p class="mcard__text" data-i18n="mech.story.text"></p>
+          <div class="rooms" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ── 04 CURRENCY ── -->
+    <section class="sec economy">
+      <p class="kicker" data-i18n="economy.kicker"></p>
+      <h2 class="h2" data-i18n="economy.h2"></h2>
+      <div class="coins" data-render="economy"></div>
+    </section>
+
+    <!-- ── 05 SEVEN HOUSES ── -->
+    <section class="sec heroes" id="houses">
+      <p class="kicker" data-i18n="houses.kicker"></p>
+      <h2 class="h2" data-i18n="houses.h2"></h2>
+      <p class="lead" data-i18n="houses.lead"></p>
+
+      <div class="stage" id="stage">
+        <div class="stage__bg">
+          <i class="stage__glow"></i>
+          <svg class="stage__hills" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" id="stage-hills"></svg>
+        </div>
+
+        <div class="stage__info">
+          <p class="stage__no"><b id="h-no">01</b> / 07</p>
+          <p class="stage__role" id="h-role"></p>
+          <h3 class="stage__name" id="h-name"></h3>
+          <p class="stage__q" id="h-q"></p>
+          <div class="stage__views" id="h-views" role="tablist" data-i18n-attr="aria-label:houses.view"></div>
+        </div>
+
+        <div class="stage__figure" id="h-figure" data-i18n-attr="title:houses.drag">
+          <img id="h-img" alt="" draggable="false">
+          <i class="stage__floor"></i>
+        </div>
+
+        <button class="stage__arrow stage__arrow--prev" id="prev" data-i18n-attr="aria-label:houses.prev">‹</button>
+        <button class="stage__arrow stage__arrow--next" id="next" data-i18n-attr="aria-label:houses.next">›</button>
+      </div>
+
+      <div class="roster" id="roster"></div>
+    </section>
+
+    <!-- ── 06 FOR WHOM ── -->
+    <section class="sec who">
+      <p class="kicker" data-i18n="who.kicker"></p>
+      <h2 class="h2" data-i18n="who.h2"></h2>
+      <div class="who__grid" data-render="who"></div>
+    </section>
+
+    <!-- ── FINAL ── -->
+    <section class="world" id="world">
+      <svg class="world__hills" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" id="world-hills"></svg>
+      <div class="world__text">
+        <h2 class="h2" data-i18n="final.h2"></h2>
+        <p data-i18n="final.p"></p>
+        <a class="btn js-play" target="_blank" rel="noopener" data-i18n="final.cta"></a>
+        <p class="world__stores" data-i18n="final.stores"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span data-i18n="foot.brand"></span>
+    <span>© 2026</span>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
