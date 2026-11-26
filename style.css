@@ -47,7 +47,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav__side--right { justify-content: flex-end; }
 .nav__side a { opacity: .85; transition: opacity .2s; }
 .nav__side a:hover { opacity: 1; }
-.nav__logo svg { width: 28px; height: 28px; color: #fff; }
+.nav__logo img { width: 54px; height: 54px; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.nav__logo:hover img { transform: rotate(51.43deg); }
+.foot__brand { display: flex; align-items: center; gap: 12px; }
 .lang { display: flex; border: 1px solid rgba(255, 255, 255, .35); }
 .lang button { padding: 8px 10px; font: 500 11px var(--head); letter-spacing: .16em; color: rgba(255, 255, 255, .6); transition: background .2s, color .2s; }
 .lang button[aria-pressed="true"] { background: rgba(255, 255, 255, .92); color: var(--night); }
