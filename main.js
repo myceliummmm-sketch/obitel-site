@@ -72,7 +72,7 @@ const defs = `
 function monastery(x, y, k = 1) {
   const C = { lit: '#7d5ca8', mid: '#5f4389', shade: '#432c63', roof: '#2f1d4a', rim: '#f5b08a', glass: '#ffd89a' };
   const arch = (wx, wy, w, h, fill = C.glass, glow = true) =>
-    `<path d="M${wx} ${wy + h}V${wy + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${wy + h}Z" fill="${fill}"${glow ? ' filter="url(#glow)"' : ''}/>`;
+    `<path d="M${wx} ${wy + h}V${wy + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${wy + h}Z" fill="${fill}"${glow ? ` filter="url(#glow)" class="win" style="animation-delay:-${(Math.random() * 6).toFixed(2)}s"` : ''}/>`;
   // объём: светлая грань слева, тень справа
   const block = (x1, x2, y1, y2, split = 0.58) => {
     const m = x1 + (x2 - x1) * split;
@@ -93,7 +93,7 @@ function monastery(x, y, k = 1) {
   };
 
   return `<g transform="translate(${x} ${y}) scale(${k})">
-    <polygon points="-14,-150 14,-150 80,-470 -80,-470" fill="url(#beam)" opacity=".45"/>
+    <polygon class="beam" points="-14,-150 14,-150 80,-470 -80,-470" fill="url(#beam)" opacity=".45"/>
     <ellipse cx="0" cy="-58" rx="130" ry="80" fill="url(#lamp)" opacity=".28"/>
 
     <!-- скала -->
@@ -141,7 +141,7 @@ function monastery(x, y, k = 1) {
 }
 
 function lantern(x, y, h = 46) {
-  return `<g><circle cx="${x}" cy="${y - h}" r="38" fill="url(#lamp)"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y - h}" stroke="#1d132e" stroke-width="3"/>
+  return `<g><circle class="lamp-glow" style="animation-delay:-${(Math.random() * 4).toFixed(2)}s" cx="${x}" cy="${y - h}" r="38" fill="url(#lamp)"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y - h}" stroke="#1d132e" stroke-width="3"/>
     <rect x="${x - 4}" y="${y - h - 6}" width="8" height="10" fill="#ffe2a8"/></g>`;
 }
 
@@ -168,6 +168,9 @@ function buildScene() {
    [1500, 540, 220, 30, .45], [700, 520, 220, 26, .4], [80, 620, 240, 34, .5]].forEach(([cx, cy, rx, ry, o], i) => {
     clouds += `<g class="cloud" style="animation-delay:-${i * 7}s"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${i % 2 ? '#fff1f0' : '#f6cfd6'}" opacity="${o}" filter="url(#blur20)"/></g>`;
   });
+  const bird = (dx, dy, sc, d) => `<g transform="translate(${dx} ${dy}) scale(${sc})"><path class="wing" style="animation-delay:${d}s" d="M0 0Q6-7 12 0Q18-7 24 0" fill="none" stroke="#3b2758" stroke-width="2.2" stroke-linecap="round"/></g>`;
+  clouds += `<g class="birds">${bird(0, 0, 1, 0)}${bird(34, -14, .8, .2)}${bird(26, 18, .7, .35)}${bird(62, 4, .6, .1)}</g>`;
+  clouds += `<g class="birds birds--late">${bird(0, 0, .7, .15)}${bird(26, -10, .55, .3)}</g>`;
   $('l-clouds').innerHTML = clouds;
 
   seed = 5;
@@ -176,7 +179,9 @@ function buildScene() {
     mountain({ x: 800, y: 500, w: 320, base: 840, light: '#c497c8', shade: '#73519a' }) +
     `<rect x="796" y="540" width="9" height="310" fill="url(#fall)" opacity=".55"/>
      <rect x="799.5" y="540" width="2" height="310" fill="#fff" opacity=".6"/>
-     <ellipse cx="801" cy="840" rx="70" ry="16" fill="#fff" opacity=".55" filter="url(#blur8)"/>` +
+     <line class="flow" x1="798.5" y1="548" x2="798.5" y2="850" stroke="#fff" stroke-width="1.6" stroke-dasharray="16 22"/>
+     <line class="flow flow--b" x1="802.5" y1="548" x2="802.5" y2="850" stroke="#e6ecff" stroke-width="1.2" stroke-dasharray="10 30"/>
+     <ellipse class="mist" cx="801" cy="840" rx="70" ry="16" fill="#fff" opacity=".55" filter="url(#blur8)"/>` +
     monastery(800, 504, 0.85) +
     `<rect x="0" y="700" width="1600" height="200" fill="url(#haze)" opacity=".6"/>`;
 
@@ -316,12 +321,111 @@ function heroes() {
   show(0);
 }
 
+/* ═══════════════ АНИМАЦИИ ═══════════════ */
+// заголовок появляется по буквам
+function splitTitle() {
+  const h1 = document.querySelector('.title h1');
+  h1.innerHTML = [...h1.textContent].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('');
+}
+
+// цифры в «Об игре» набегают от нуля
+function countUp(root) {
+  if (reduced) return;
+  root.querySelectorAll('.stat b').forEach((b) => {
+    const m = b.textContent.match(/^(\D*)(\d+)(.*)$/);
+    if (!m) return;
+    const [, pre, num, post] = m, end = +num, t0 = performance.now(), dur = 1400;
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      b.textContent = pre + Math.round(end * e) + post;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+// светлячки и золотая пыль на первом экране
+function fireflies() {
+  const cv = $('fireflies');
+  if (!cv || reduced) return;
+  const ctx = cv.getContext('2d');
+  let w, h, dpr;
+  const size = () => { dpr = Math.min(devicePixelRatio, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const N = innerWidth < 700 ? 16 : 30;
+  const P = Array.from({ length: N }, () => ({
+    x: Math.random(), y: 0.45 + Math.random() * 0.55, r: 0.6 + Math.random() * 1.2,
+    vy: 0.00025 + Math.random() * 0.0006, ph: Math.random() * 6.28, sw: 0.4 + Math.random(),
+    c: Math.random() < 0.7 ? '255,214,150' : '255,240,220',
+  }));
+  const tick = (t) => {
+    if (scrollY < innerHeight) {
+      ctx.clearRect(0, 0, w, h);
+      P.forEach((p) => {
+        p.y -= p.vy; if (p.y < 0.25) { p.y = 1.02; p.x = Math.random(); }
+        const x = (p.x + Math.sin(t / 1600 * p.sw + p.ph) * 0.012) * w, y = p.y * h;
+        const a = (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t / 500 * p.sw + p.ph))) * Math.min(1, (p.y - 0.25) * 4);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, p.r * 4.5);
+        g.addColorStop(0, `rgba(${p.c},${a * 0.85})`); g.addColorStop(1, `rgba(${p.c},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, p.r * 4.5, 0, 6.28); ctx.fill();
+      });
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+// мерцающие звёзды на тёмном фоне всей страницы
+function skyStars() {
+  const cv = $('sky-bg');
+  if (!cv) return;
+  const ctx = cv.getContext('2d');
+  let w, h;
+  const size = () => { const d = Math.min(devicePixelRatio, 2); w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+  size(); addEventListener('resize', size);
+  const S = Array.from({ length: innerWidth < 700 ? 70 : 140 }, () => ({
+    x: Math.random(), y: Math.random() * 3, r: Math.random() < 0.1 ? 1.4 : 0.4 + Math.random() * 0.7,
+    ph: Math.random() * 6.28, sp: 0.4 + Math.random() * 1.2, d: 0.1 + Math.random() * 0.3,
+  }));
+  const draw = (t) => {
+    ctx.clearRect(0, 0, w, h);
+    S.forEach((s) => {
+      const y = ((s.y * h - scrollY * s.d) % (h * 3) + h * 3) % (h * 3);
+      if (y > h) return;
+      const a = reduced ? 0.6 : 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t / 900 * s.sp + s.ph));
+      ctx.fillStyle = `rgba(244,236,230,${a * 0.8})`;
+      ctx.beginPath(); ctx.arc(s.x * w, y, s.r, 0, 6.28); ctx.fill();
+    });
+    if (!reduced) requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
+  if (reduced) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
+}
+
+// карточки слегка наклоняются за курсором
+function tilt() {
+  if (reduced || matchMedia('(hover: none)').matches) return;
+  document.addEventListener('pointermove', (e) => {
+    const el = e.target.closest('.part, .coin, .who__item, .polaroid');
+    document.querySelectorAll('.tilting').forEach((x) => { if (x !== el) { x.classList.remove('tilting'); x.style.transform = ''; } });
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+    el.classList.add('tilting');
+    el.style.transform = `perspective(700px) rotateY(${px * 10}deg) rotateX(${-py * 10}deg) translateY(-4px)`;
+    el.style.setProperty('--mx', `${(px + 0.5) * 100}%`); el.style.setProperty('--my', `${(py + 0.5) * 100}%`);
+  });
+}
+
 /* ═══════════════ ПОЯВЛЕНИЕ ═══════════════ */
 function reveal() {
-  const els = document.querySelectorAll('.kicker, .h2, .lead, .stats, .essence, .steps, .mcard, .coins, .stage, .roster, .who__grid, .world__text');
+  const els = document.querySelectorAll('.kicker, .h2, .lead, .stats, .essence, .steps, .mcard, .coins, .stage, .roster, .who__grid, .world__text, .deco-star');
   els.forEach((el) => el.classList.add('reveal'));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    if (e.isIntersecting) {
+      e.target.classList.add('in'); io.unobserve(e.target);
+      if (e.target.classList.contains('stats')) countUp(e.target);
+    }
   }), { threshold: 0.12 });
   els.forEach((el) => io.observe(el));
 }
@@ -369,6 +473,7 @@ function applyLang(next) {
   });
   document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   rerenderHero();
+  splitTitle();
 }
 document.querySelectorAll('.lang button').forEach((b) => (b.onclick = () => applyLang(b.dataset.lang)));
 document.querySelectorAll('.js-play').forEach((a) => (a.href = PLAY_URL));
@@ -380,3 +485,6 @@ parallax();
 heroes();
 rerenderHero();
 reveal();
+fireflies();
+skyStars();
+tilt();

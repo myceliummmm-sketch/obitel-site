@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas id="sky-bg" aria-hidden="true"></canvas>
   <!-- Тексты подставляются из content.js (EN по умолчанию, RU по кнопке) -->
 
   <!-- ── FIRST SCREEN: parallax landscape ── -->
@@ -33,7 +34,7 @@
       </div>
     </nav>
 
-    <div class="layer layer--sky" data-depth="0"><i class="sun"></i><div class="stars"></div></div>
+    <div class="layer layer--sky" data-depth="0"><i class="sun"></i><div class="stars"></div><i class="shoot"></i><i class="shoot shoot--2"></i></div>
     <svg class="layer" data-depth="0.08" data-scroll="0.15" id="l-far"  viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
     <svg class="layer layer--clouds" data-depth="0.14" data-scroll="0.25" id="l-clouds" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
 
@@ -44,6 +45,7 @@
 
     <svg class="layer" data-depth="0.26" data-scroll="0.3"  id="l-mid"  viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
     <svg class="layer" data-depth="0.5"  data-scroll="0.12" id="l-near" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
+    <canvas class="fireflies" id="fireflies" aria-hidden="true"></canvas>
     <svg class="layer" data-depth="0.7"  data-scroll="0"    id="l-front" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
 
     <a class="scene__cta js-play" target="_blank" rel="noopener" data-i18n="hero.cta"></a>
@@ -79,6 +81,11 @@
         <div class="mcard__head">
           <p class="mcard__label" data-i18n="mech.cards.label"></p>
           <h3 class="mcard__title" data-i18n="mech.cards.title"></h3>
+          <div class="fan" aria-hidden="true">
+            <div class="fan__card" style="--c:#8fa9cf"><img src="assets/heroes/ever-1.webp" alt=""></div>
+            <div class="fan__card" style="--c:#ff9a3c"><img src="assets/heroes/phoenix-1.webp" alt=""></div>
+            <div class="fan__card" style="--c:#3fe3e8"><img src="assets/heroes/toxic-1.webp" alt=""></div>
+          </div>
         </div>
         <div class="mcard__body">
           <div class="mcard__text" data-render="cardsText"></div>
@@ -125,6 +132,7 @@
 
     <!-- ── 05 SEVEN HOUSES ── -->
     <section class="sec heroes" id="houses">
+      <svg class="deco-star" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 22 76.5 94.2 23 68.5 89.7 36.3 43.5 94.2 30.3 36.3 97 68.5Z" fill="none" stroke="#f4ece6" stroke-width="1.6" stroke-linejoin="round"/><g><circle cx="60" cy="22" r="4" fill="#e2cdb0"/><circle cx="89.7" cy="36.3" r="4" fill="#8fa9cf"/><circle cx="97" cy="68.5" r="4" fill="#a98bd6"/><circle cx="76.5" cy="94.2" r="4" fill="#c9d1d9"/><circle cx="43.5" cy="94.2" r="4" fill="#2f8a86"/><circle cx="23" cy="68.5" r="4" fill="#ff9a3c"/><circle cx="30.3" cy="36.3" r="4" fill="#3fe3e8"/></g></svg>
       <p class="kicker" data-i18n="houses.kicker"></p>
       <h2 class="h2" data-i18n="houses.h2"></h2>
       <p class="lead" data-i18n="houses.lead"></p>
@@ -145,6 +153,7 @@
 
         <div class="stage__figure" id="h-figure" data-i18n-attr="title:houses.drag">
           <img id="h-img" alt="" draggable="false">
+          <i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i><i class="spark"></i>
           <i class="stage__floor"></i>
         </div>
 
