@@ -443,6 +443,7 @@ const RENDER = {
   cardsText: (c) => c.mech.cards.text.map((p) => `<p>${p}</p>`).join(''),
   parts: (c) => c.mech.cards.parts.map(([h, p], i) => `<div class="part"><span>0${i + 1}</span><h4>${h}</h4><p>${p}</p></div>`).join(''),
   insights: (c) => c.mech.insights.list.map((li) => `<li>${li}</li>`).join(''),
+  storyList: (c) => c.mech.story.list.map((li) => `<li>${li}</li>`).join(''),
   economy: (c) => c.economy.items.map(([icon, name, what, rule, soon]) => `
     <div class="coin${soon ? ' coin--soon' : ''}">
       <i class="coin__icon">${ICONS[icon]}</i>

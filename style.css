@@ -115,6 +115,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: linear-gradient(180deg, #6b4a8c, #eaa28f); }
 .polaroid__img img { width: 62%; margin-top: 14%; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .25)); }
 .polaroid figcaption { margin-top: 12px; font: 400 15px/1.35 var(--body); font-style: italic; }
+.mcard__text + .dots { margin-top: 22px; }
 .rooms { display: flex; gap: 14px; margin-top: 28px; }
 .rooms i { position: relative; width: 84px; height: 112px; border: 1px solid var(--line); border-radius: 42px 42px 0 0; background: linear-gradient(180deg, rgba(185, 163, 214, .1), transparent); }
 .rooms i::after { content: ""; position: absolute; left: 50%; top: 52%; width: 12px; height: 16px; transform: translateX(-50%); border: 1px solid var(--peach); border-radius: 6px 6px 2px 2px; opacity: .8; }

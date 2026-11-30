@@ -9,7 +9,7 @@ const CONTENT = {
   /* ─────────────── ENGLISH ─────────────── */
   en: {
     meta: {
-      title: 'Obitel — a game where you discover yourself',
+      title: 'Obitel — a game where you discover yourself and find your people',
       desc: 'Obitel is a card journey game on your phone. Draw cards, answer through real-life objects, and seven guides turn your answers into insights for a book about you.',
     },
     nav: { about: 'About', houses: 'Houses', play: 'Play' },
@@ -27,7 +27,7 @@ const CONTENT = {
         ['42', 'cards in the deck'],
         ['7', 'houses and guide heroes'],
         ['6', 'rounds of 7 cards'],
-        ['~10', 'minutes a day — you set your own pace'],
+        ['~10', 'min a day — every player sets their own pace'],
       ],
       essenceTitle: 'The essence',
       essence: [
@@ -42,7 +42,7 @@ const CONTENT = {
         ['Why are you here', 'To understand yourself, find your people, start your own thing — or just out of curiosity.'],
         ['How much time you have', 'From “a minute” to “deep dive”. A slider with an hourglass.'],
         ['What is the weather inside', 'Seven states from “Clear” to “Storm”. The sky in the porthole changes with your choice.'],
-        ['Constellation', 'Seven colours in a circle, each one a house. Pick the one you relate to and meet your guide.'],
+        ['Constellation', 'Seven colours in a circle, each one a house. The player picks the one they relate to and gets a guide.'],
         ['A trial card', 'Your guide hands you the first card and right away writes your first small insight.'],
       ],
     },
@@ -54,14 +54,14 @@ const CONTENT = {
         label: 'Mechanic 1',
         title: 'Cards',
         text: [
-          'A deck of 42 cards, 6 for each house. The game goes in rounds of 7 cards with different houses mixed in, so in a single round you hear every&nbsp;hero.',
+          'A deck of 42 cards, 6 for each house. The game goes in rounds of 7 cards with different houses mixed in, so in a single round the player hears every&nbsp;hero.',
           'Each card is a small story built around one object from real life: a wish note, a film of the day, a master’s stamp, a lucky ticket.',
         ],
         parts: [
           ['Card face', 'A title and a hand-drawn scene with the hero of the house.'],
           ['Steps', 'A question, answered in words or by choice. Some steps need no words: press and hold — the object trembles, grows and goes off with a flash.'],
-          ['Result', 'Your answer appears right on the object. The hero rates it by their own measure — clarity, honesty, specificity — and adds a line.'],
-          ['Stories', 'Three ready-made images to share: “mine”, “the gist” and “your turn” for a friend. You decide whether your words are shown or only the object.'],
+          ['Result', 'Your answer appears right on the object. The hero rates it by their own measure (clarity, honesty, specificity) and adds a line.'],
+          ['Stories', 'Three ready-made images to share: “mine”, “the gist” and “your turn” for a friend. The player decides whether their words are shown or only the object.'],
         ],
         note: 'Any card can be skipped. Heavy cards are marked and never shared without your consent.',
       },
@@ -72,15 +72,21 @@ const CONTENT = {
         list: [
           'The first insight of a house comes from your first three answers, the second from the rest of the house’s cards.',
           'Toxic does it differently: one answer — one insight.',
-          'Each page is a card with a polaroid of the scene, a headline and a summary.',
+          'Each page is a card with a polaroid of the scene, a headline like “You know which day is yours — and you are already walking towards it”, and a summary.',
           'Pages are collected on a shelf of seven leather-bound books — one per hero.',
+          'Opening an insight costs 1 crystal. Every player starts with 3 crystals.',
         ],
+        note: 'For now, insight texts are written in advance. Later they will be written by AI on the server from the player’s answers, in the same format.',
         quote: '“You know which day is yours — and you are already walking towards it”',
       },
       story: {
         label: 'Mechanic 3',
         title: 'Story',
-        text: 'Rooms are separate story spaces outside the main deck, where you can go deeper into a single theme. The tab opens after your first completed round. One room — one key.',
+        text: 'The “Story” tab opens after the first completed round. It holds rooms: separate story spaces outside the main deck, where you can go deeper into a single theme.',
+        list: [
+          'A room opens with a key, one room — one key. Every player starts with 1 key.',
+          'Right now the app has three locked rooms marked “soon”. Their content is in the works.',
+        ],
       },
     },
     economy: {
@@ -125,7 +131,7 @@ const CONTENT = {
   /* ─────────────── РУССКИЙ ─────────────── */
   ru: {
     meta: {
-      title: 'Обитель — игра, в которой ты узнаёшь себя',
+      title: 'Обитель — игра, в которой ты узнаёшь себя и находишь своих людей',
       desc: 'Обитель — карточная игра-путешествие на телефоне. Тянешь карты, отвечаешь через живые предметы, а семь героев-проводников собирают из ответов инсайты — вклейки в книгу о тебе.',
     },
     nav: { about: 'Об игре', houses: 'Дома', play: 'Играть' },
@@ -143,7 +149,7 @@ const CONTENT = {
         ['42', 'карты в колоде'],
         ['7', 'домов и героев-проводников'],
         ['6', 'раундов по 7 карт'],
-        ['~10', 'минут в день — свой ритм выбираешь сам'],
+        ['~10', 'мин в день — свой ритм игрок выбирает сам'],
       ],
       essenceTitle: 'Суть',
       essence: [
@@ -158,7 +164,7 @@ const CONTENT = {
         ['Зачем ты здесь', 'Понять себя, найти своих людей, запустить своё дело или просто любопытно.'],
         ['Сколько времени готов посвящать', 'От «минутки» до «погружения». Ползунок с песочными часами.'],
         ['Какая погода у тебя внутри', 'Семь состояний от «Ясно» до «Бури», небо в иллюминаторе меняется вместе с выбором.'],
-        ['Созвездие', 'Семь цветов по кругу, каждый — дом. Выбираешь, с кем себя ассоциируешь, и получаешь проводника.'],
+        ['Созвездие', 'Семь цветов по кругу, каждый — дом. Игрок выбирает, с кем себя ассоциирует, и получает проводника.'],
         ['Пробная карта', 'Проводник даёт первую карту и сразу пишет первый маленький инсайт.'],
       ],
     },
@@ -170,14 +176,14 @@ const CONTENT = {
         label: 'Механика 1',
         title: 'Карты',
         text: [
-          'Колода из 42 карт, по 6 на каждый дом. Игра идёт раундами по 7 карт: в раунде встречаются разные дома, так что за один раунд ты слышишь всех&nbsp;героев.',
+          'Колода из 42 карт, по 6 на каждый дом. Игра идёт раундами по 7 карт: в раунде встречаются разные дома, так что за один раунд игрок слышит всех&nbsp;героев.',
           'Каждая карта — маленькая история с одним предметом из настоящей жизни: записка с желанием, плёнка дня, клеймо мастера, счастливый билет.',
         ],
         parts: [
           ['Лицо карты', 'Название и рисованная сцена с героем дома.'],
           ['Шаги', 'Вопрос, ответ словами или выбором. Есть шаги «без слов»: зажми и держи — предмет дрожит, растёт и срабатывает со вспышкой.'],
-          ['Итог', 'Ответ появляется прямо на предмете, герой ставит оценку по своему критерию — ясность, честность, конкретность — и пишет реплику.'],
-          ['Сторис', 'Три готовые картинки, чтобы поделиться: «моё», «цимус» и «твоя очередь» для друга. Ты сам решаешь, видны ли в сторис твои слова или только предмет.'],
+          ['Итог', 'Ответ появляется прямо на предмете, герой ставит оценку по своему критерию (ясность, честность, конкретность) и пишет реплику.'],
+          ['Сторис', 'Три готовые картинки, чтобы поделиться: «моё», «цимус» и «твоя очередь» для друга. Игрок сам решает, видны ли в сторис его слова или только предмет.'],
         ],
         note: 'Любую карту можно пропустить. Тяжёлые карты помечены и не публикуются без согласия.',
       },
@@ -188,23 +194,29 @@ const CONTENT = {
         list: [
           'Первый инсайт дома — из первых трёх ответов, второй — из остальных карт дома.',
           'У Токсика иначе: один ответ — один инсайт.',
-          'Каждая вклейка — карточка с полароидом сцены, заголовком и итогом.',
+          'Каждая вклейка — карточка с полароидом сцены, заголовком вроде «Ты знаешь, какой день — твой, и уже идёшь к нему» и итогом.',
           'Вклейки собираются на полку из семи книг в кожаных переплётах — по одной на героя.',
+          'Открыть инсайт стоит 1 кристалл. На старте у игрока 3 кристалла.',
         ],
+        note: 'Сейчас тексты инсайтов написаны заранее. Дальше их будет писать ИИ на сервере по ответам игрока, формат тот же.',
         quote: '«Ты знаешь, какой день — твой, и уже идёшь к нему»',
       },
       story: {
         label: 'Механика 3',
         title: 'История',
-        text: 'Комнаты — отдельные сюжетные пространства вне основной колоды, где можно пройти глубже одну тему. Вкладка открывается после первого пройденного раунда. Одна комната — один ключ.',
+        text: 'Вкладка «История» открывается после первого пройденного раунда. Это комнаты: отдельные сюжетные пространства вне основной колоды, где можно пройти глубже одну тему.',
+        list: [
+          'Комната открывается ключом, одна комната — один ключ. На старте у игрока 1 ключ.',
+          'Сейчас в приложении три комнаты под замком с пометкой «скоро». Их содержание готовится.',
+        ],
       },
     },
     economy: {
       kicker: '04 &nbsp;—&nbsp; ВАЛЮТА',
       h2: 'Кристаллы и ключи',
       items: [
-        ['crystal', 'Кристаллы', 'Открывают инсайты', '1 кристалл — 1 инсайт. На старте — 3.', false],
-        ['key', 'Ключи', 'Открывают комнаты', '1 ключ — 1 комната. На старте — 1.', false],
+        ['crystal', 'Кристаллы', 'Открывают инсайты', '1 кристалл — 1 инсайт. На старте 3.', false],
+        ['key', 'Ключи', 'Открывают комнаты', '1 ключ — 1 комната. На старте 1.', false],
         ['plus', 'Обитель+', 'Подписка', 'Больше кристаллов и ключей.', true],
       ],
     },
