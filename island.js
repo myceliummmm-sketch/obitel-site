@@ -9,19 +9,19 @@
   const SPOTS = [
     { id: 'oracle', x: 1650, y: 268, c: '#f6d38c', name: { en: 'Oracle', ru: 'Оракул' }, place: { en: 'The Lighthouse', ru: 'Маяк' },
       t: { en: 'Brought you to the island. The lighthouse sees people by their deeds — and you will be the first it shows.', ru: 'Привёз тебя на остров. Маяк видит людей по поступкам — и первым покажет тебя.' } },
-    { id: 'virgilia', x: 1490, y: 520, c: '#e6b94f', name: { en: 'Virgilia', ru: 'Вергилия' }, place: { en: 'The Archive', ru: 'Архив у маяка' },
+    { id: 'virgilia', x: 1490, y: 520, c: '#8a6ad8', name: { en: 'Virgilia', ru: 'Вергилия' }, place: { en: 'The Archive', ru: 'Архив у маяка' },
       t: { en: 'Keeps the memory of the island. Writes down everything that happens here — in a hundred years someone will read it.', ru: 'Хранит память острова. Записывает всё, что здесь происходит, — через сто лет это прочтут.' } },
-    { id: 'zen', x: 400, y: 470, c: '#e2cdb0', name: { en: 'Zen', ru: 'Зен' }, place: { en: 'The Garden', ru: 'Сад' },
+    { id: 'zen', x: 400, y: 470, c: '#eeb0bc', name: { en: 'Zen', ru: 'Зен' }, place: { en: 'The Garden', ru: 'Сад' },
       t: { en: 'Here nobody is ever late. She used to fire people — here she brings them back together.', ru: 'Здесь никто никуда не опаздывает. Раньше увольняла людей, а здесь сводит их обратно.' } },
-    { id: 'ever', x: 860, y: 245, c: '#9fc0ea', name: { en: 'Ever Green', ru: 'Эвер' }, place: { en: 'The Rooftop', ru: 'Крыша' },
+    { id: 'ever', x: 860, y: 245, c: '#1f6a3a', name: { en: 'Ever Green', ru: 'Эвер' }, place: { en: 'The Rooftop', ru: 'Крыша' },
       t: { en: 'Dreams up what the island will become. A wall of sixty-four ideas — and counting.', ru: 'Придумывает, каким станет остров. Стена из шестидесяти четырёх идей — и это не предел.' } },
-    { id: 'prisma', x: 480, y: 770, c: '#b493ee', name: { en: 'Prisma', ru: 'Призма' }, place: { en: 'The Shipyard', ru: 'Верфь' },
+    { id: 'prisma', x: 480, y: 770, c: '#9cc4f0', name: { en: 'Prisma', ru: 'Призма' }, place: { en: 'The Shipyard', ru: 'Верфь' },
       t: { en: 'Plans and gathers people so ideas do not die in notes. The island is building its first ship.', ru: 'Планирует и собирает людей, чтобы идеи не умирали в заметках. Остров строит первый корабль.' } },
-    { id: 'techpriest', x: 1210, y: 640, c: '#d4dde6', name: { en: 'Tech Priest', ru: 'Техножрец' }, place: { en: 'The Workshop', ru: 'Мастерская' },
+    { id: 'techpriest', x: 1210, y: 640, c: '#a9b4c2', name: { en: 'Tech Priest', ru: 'Техножрец' }, place: { en: 'The Workshop', ru: 'Мастерская' },
       t: { en: 'Builds machines — and right away shows them where the off switch is.', ru: 'Собирает машины — и сразу показывает им, где кнопка «выкл».' } },
-    { id: 'phoenix', x: 985, y: 895, c: '#ffad5c', name: { en: 'Phoenix', ru: 'Феникс' }, place: { en: 'The Square', ru: 'Площадь' },
+    { id: 'phoenix', x: 985, y: 895, c: '#d8402e', name: { en: 'Phoenix', ru: 'Феникс' }, place: { en: 'The Square', ru: 'Площадь' },
       t: { en: 'The island’s marketer. Tomorrow is a festival — a hundred invitations already sent.', ru: 'Маркетолог острова. Завтра праздник — сто приглашений уже разосланы.' } },
-    { id: 'toxic', x: 1610, y: 835, c: '#3fe3e8', name: { en: 'Toxic', ru: 'Токсик' }, place: { en: 'The Council', ru: 'Совет' },
+    { id: 'toxic', x: 1610, y: 835, c: '#1f9a9a', name: { en: 'Toxic', ru: 'Токсик' }, place: { en: 'The Council', ru: 'Совет' },
       t: { en: 'Speaks the truth when everyone else stays silent.', ru: 'Говорит правду, когда все молчат.' } },
   ];
   const UI = {
@@ -103,6 +103,7 @@
     if (meet) meet.onclick = () => { if (window.obitelShowHero) window.obitelShowHero(s.id); const st = document.getElementById('stage'); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     fig.className = 'island__hero' + (s.id === 'oracle' ? ' island__hero--arch' : '');
     fig.style.setProperty('--c', s.c);
+    card.style.setProperty('--on', s.id === 'ever' ? '#f6ead6' : s.id === 'phoenix' ? '#000' : '#0d0d0d');
     figImg.src = figSrc(s.id); figImg.alt = tr(s.name);
   }
   function open(i) {

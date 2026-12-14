@@ -468,3 +468,8 @@ main { position: relative; }
   .island__hero--arch { right: 16px; height: 34vh; top: 80px; }
   .island__q { font-size: 19px !important; }
 }
+
+/* цвета домов из апки (tokens.json → house-accent); тёмные (Ever Green) для текста осветляем, сам цвет — в свечении и плашках */
+.island__card h3, .stage__role, .island__place i, .island__q::before, .stage__q::before { color: color-mix(in srgb, var(--c) 62%, #f6ead6); }
+.island__meet { color: var(--on, #0d0d0d); }
+.island__dot span { color: var(--ink); }

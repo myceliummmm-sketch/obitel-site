@@ -253,18 +253,18 @@ const CONTENT = {
 
 /* ── Семь домов и их герои (порядок — как в созвездии) ── */
 const HEROES = [
-  { slug: 'zen', name: 'Zen', c: '#e2cdb0', n: 4,
+  { slug: 'zen', name: 'Zen', c: '#eeb0bc', n: 4,
     word: { en: 'Stillness', ru: 'Тишина' }, q: { en: 'Who am I now?', ru: 'Кто я сейчас?' } },
-  { slug: 'ever', name: 'Ever Green', c: '#9fc0ea', n: 4,
+  { slug: 'ever', name: 'Ever Green', c: '#1f6a3a', n: 4,
     word: { en: 'Dream', ru: 'Мечта' }, q: { en: 'What do I want?', ru: 'Чего я хочу?' } },
-  { slug: 'prisma', name: 'Prisma', c: '#b493ee', n: 4,
+  { slug: 'prisma', name: 'Prisma', c: '#9cc4f0', n: 4,
     word: { en: 'Craft', ru: 'Дело' }, q: { en: 'What am I creating?', ru: 'Что я создаю?' } },
-  { slug: 'techpriest', name: 'Tech Priest', c: '#d4dde6', n: 4,
+  { slug: 'techpriest', name: 'Tech Priest', c: '#a9b4c2', n: 4,
     word: { en: 'System', ru: 'Система' }, q: { en: 'How do I act?', ru: 'Как я действую?' } },
-  { slug: 'virgilia', name: 'Virgilia', c: '#e6b94f', n: 3,
+  { slug: 'virgilia', name: 'Virgilia', c: '#8a6ad8', n: 3,
     word: { en: 'Meaning', ru: 'Смысл' }, q: { en: 'How do I sound?', ru: 'Как я звучу?' } },
-  { slug: 'phoenix', name: 'Phoenix', c: '#ffad5c', n: 4,
+  { slug: 'phoenix', name: 'Phoenix', c: '#d8402e', n: 4,
     word: { en: 'Fire', ru: 'Огонь' }, q: { en: 'How am I among people?', ru: 'Как я среди людей?' } },
-  { slug: 'toxic', name: 'Toxic', c: '#3fe3e8', n: 4,
+  { slug: 'toxic', name: 'Toxic', c: '#1f9a9a', n: 4,
     word: { en: 'Truth', ru: 'Правда' }, q: { en: 'Where do I lie to myself?', ru: 'Где я себе вру?' } },
 ];
