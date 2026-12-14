@@ -559,3 +559,14 @@ main { position: relative; }
 .scene.is-open > .island__hint { opacity: 0; }
 @media (max-width: 700px) { .scene > .island__hint { left: 50%; transform: translateX(-50%); bottom: 156px; } }
 @media (max-width: 700px) { .scene > .island__hint { bottom: auto; top: calc(13vh + 150px); } }
+
+/* сильнее свечение вокруг предметов */
+.island__dot i { inset: -22px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--g) 85%, transparent) 0%, color-mix(in srgb, var(--g) 45%, transparent) 30%, color-mix(in srgb, var(--g) 15%, transparent) 55%, transparent 72%);
+  mix-blend-mode: screen; animation: objGlow2 2.6s ease-in-out infinite var(--d, 0s); }
+.island__obj { filter: drop-shadow(0 0 4px #fff6e0) drop-shadow(0 0 10px var(--g)) drop-shadow(0 0 22px var(--g)) drop-shadow(0 4px 5px rgba(10, 6, 20, .5)); }
+.island__dot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none;
+  border: 2px solid color-mix(in srgb, var(--g) 70%, transparent); opacity: 0; animation: objRing 2.6s ease-out infinite var(--d, 0s); }
+@keyframes objGlow2 { 0%, 100% { transform: scale(.9); opacity: .85; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes objRing { 0% { transform: scale(.55); opacity: .8; } 100% { transform: scale(1.35); opacity: 0; } }
+.island__dot[style*="#1f6a3a"] { --g: #74d68e; }
