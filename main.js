@@ -23,6 +23,46 @@ function heroFade() {
   addEventListener('scroll', tick, { passive: true }); tick();
 }
 
+/* лента карт: сама медленно едет влево-вправо, на наведении/касании стоит, можно тянуть мышью или пальцем */
+function deckDrift() {
+  const deck = document.querySelector('.deck');
+  if (!deck || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SPEED = 28; // px в секунду
+  let row = null, dir = 1, pos = 0, hover = false, drag = null, idleUntil = 0, seen = false, last = 0;
+  const hold = (ms) => { idleUntil = performance.now() + ms; };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(deck);
+  deck.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hover = true; });
+  deck.addEventListener('pointerleave', () => { hover = false; });
+  deck.addEventListener('touchstart', () => hold(4000), { passive: true });
+  deck.addEventListener('wheel', () => hold(2500), { passive: true });
+  /* перетаскивание мышью */
+  deck.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || !row) return;
+    drag = { x: e.clientX, left: row.scrollLeft }; row.classList.add('is-drag');
+  });
+  addEventListener('pointermove', (e) => { if (drag && row) row.scrollLeft = drag.left - (e.clientX - drag.x); });
+  addEventListener('pointerup', () => { if (drag) { drag = null; if (row) row.classList.remove('is-drag'); hold(1500); } });
+  deck.addEventListener('dragstart', (e) => e.preventDefault());
+  function tick(t) {
+    const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+    const r = deck.querySelector('.deck__row');
+    if (r !== row) { row = r; pos = 0; dir = 1; }
+    if (row) {
+      const max = row.scrollWidth - row.clientWidth;
+      const busy = hover || drag || t < idleUntil || !seen || max <= 0;
+      row.classList.toggle('is-auto', !busy);
+      if (busy) pos = row.scrollLeft;
+      else {
+        pos += dir * SPEED * dt;
+        if (pos >= max) { pos = max; dir = -1; } else if (pos <= 0) { pos = 0; dir = 1; }
+        row.scrollLeft = pos;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
 /* мобильная нижняя кнопка: видна после первого экрана, прячется у финала */
 function mobileBar() {
   const bar = document.querySelector('.mbar'), world = document.getElementById('world');
@@ -292,6 +332,7 @@ document.querySelectorAll('.js-play').forEach((a) => (a.href = PLAY_URL));
 applyLang(lang);
 heroFade();
 mobileBar();
+deckDrift();
 heroes();
 rerenderHero();
 reveal();
