@@ -878,3 +878,16 @@ html[lang="en"] .dcard q { quotes: "“" "”"; }
   .insert--0 { left: 165px; } .insert--1 { left: 300px; } .insert--2 { left: 435px; }
 }
 @media (max-width: 380px) { .ins2__scene { transform: scale(.5); width: calc(100% / .5); margin-bottom: -170px; } }
+
+/* ════════════ МОБИЛКА: доводка ════════════ */
+@media (max-width: 620px) {
+  .ep { margin-top: -38px; }
+  .ep__pad { width: 76px; height: 76px; }
+  .ep__t { font-size: 18px; }
+  .ep__n { font-size: 9px; }
+}
+@media (max-width: 700px) {
+  /* плашка-подсказка — над кнопкой «Играть», не на подзаголовке */
+  .scene > .island__hint { top: var(--hint-top, calc(13vh + 190px)); bottom: auto; white-space: nowrap; font-size: 10px; letter-spacing: .16em; }
+  .h2 br { display: none; }
+}

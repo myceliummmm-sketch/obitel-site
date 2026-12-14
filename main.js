@@ -34,11 +34,11 @@ function episodePath() {
   function layout() {
     const eps = [...box.querySelectorAll('.ep')], svg = box.querySelector('.epath__svg');
     if (!eps.length) return;
-    const W = box.clientWidth, vert = W < 620, PAD = vert ? 92 : 96;
+    const W = box.clientWidth, vert = W < 620, PAD = vert ? 76 : 96;
     let H;
     if (vert) {
-      const step = 150, amp = Math.min(80, W * 0.24); H = 70 + step * 6 + PAD + 40;
-      pts = eps.map((_, i) => [W / 2 + SWAY[i] * amp, 60 + i * step]);
+      const step = 122, amp = Math.min(96, W * 0.27); H = 50 + step * 6 + PAD + 36;
+      pts = eps.map((_, i) => [W / 2 + SWAY[i] * amp, 46 + i * step]);
     } else {
       H = 300; const gap = (W - 150) / 6;
       pts = eps.map((_, i) => [75 + i * gap, 110 + SWAY[i] * 42]);
@@ -127,6 +127,18 @@ function deckDrift() {
 }
 
 /* мобильная нижняя кнопка: видна после первого экрана, прячется у финала */
+/* мобилка: плашка «нажми на огонёк» — сразу под подзаголовком, какой бы длины он ни был */
+function hintSpot() {
+  const place = () => {
+    const hint = document.querySelector('.scene > .island__hint'), sub = hint && hint.parentElement.querySelector('p:not(.island__hint)');
+    if (!sub) return;
+    const top = sub.getBoundingClientRect().bottom - hint.parentElement.getBoundingClientRect().top + 14;
+    hint.parentElement.style.setProperty('--hint-top', top + 'px');
+  };
+  place(); addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place);
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-lang], .lang')) setTimeout(place, 60); });
+}
+
 function mobileBar() {
   const bar = document.querySelector('.mbar'), world = document.getElementById('world');
   if (!bar) return;
@@ -148,10 +160,9 @@ function heroes() {
 
   HEROES.forEach((h, i) => {
     const b = document.createElement('button');
-    b.innerHTML = `<img src="${src(h, 1)}" alt=""><span>${t(h.name)}</span><small></small>`;
+    b.innerHTML = `<img src="${src(h, 1)}" alt="" loading="lazy" decoding="async"><span>${t(h.name)}</span><small></small>`;
     b.onclick = () => show(i);
     $('roster').appendChild(b);
-    for (let k = 2; k <= h.n; k++) new Image().src = src(h, k);
   });
 
   function setView(v, animate = true) {
@@ -165,9 +176,12 @@ function heroes() {
     [...$('h-views').children].forEach((b, i) => b.setAttribute('aria-selected', i + 1 === view));
   }
 
+  const warm = new Set();
   function show(i, keepView = false) {
     cur = (i + HEROES.length) % HEROES.length;
     const h = HEROES[cur];
+    /* остальные ракурсы — только для открытого героя и только когда до него долистали */
+    if (!warm.has(cur) && stageSeen) { warm.add(cur); for (let k = 2; k <= h.n; k++) new Image().src = src(h, k); }
     stage.style.setProperty('--c', h.c);
     const pl = PLACE[h.slug] || [0.5, 0.5];
     $('h-place').style.backgroundPosition = `${pl[0] * 100}% ${pl[1] * 100}%`;
@@ -185,6 +199,8 @@ function heroes() {
     });
     setView(keepView ? view : 1, !keepView);
   }
+  let stageSeen = false;
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { stageSeen = true; o.disconnect(); warm.delete(cur); show(cur, true); } }, { rootMargin: '400px' }).observe(stage);
   rerenderHero = () => show(cur, true);
   window.obitelShowHero = (slug) => { const i = HEROES.findIndex((h) => h.slug === slug); if (i >= 0) show(i); };
 
@@ -400,7 +416,7 @@ function applyLang(next) {
     });
   });
   document.querySelectorAll('[data-render]').forEach((el) => {
-    el.innerHTML = RENDER[el.dataset.render](C());
+    el.innerHTML = RENDER[el.dataset.render](C()).replace(/<img (?!loading)/g, '<img loading="lazy" decoding="async" ');
   });
   document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   rerenderHero();
@@ -412,6 +428,7 @@ document.querySelectorAll('.js-play').forEach((a) => (a.href = PLAY_URL));
 applyLang(lang);
 heroFade();
 mobileBar();
+hintSpot();
 deckDrift();
 episodePath();
 heroes();

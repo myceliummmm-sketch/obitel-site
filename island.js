@@ -40,7 +40,9 @@
   /* где у героя рот на картинке (доли ширины и высоты) — к нему тянется хвостик облачка */
   const MOUTH = { oracle: [0.45, 0.22], zen: [0.5, 0.16], ever: [0.5, 0.155], prisma: [0.24, 0.15], techpriest: [0.53, 0.19],
     virgilia: [0.4, 0.17], phoenix: [0.54, 0.235, 92], toxic: [0.68, 0.14] };
-  SPOTS.forEach((s) => { new Image().src = figSrc(s.id); });
+  /* фигуры героев догружаем, когда страница уже открылась */
+  const warmFigs = () => SPOTS.forEach((s) => { new Image().src = figSrc(s.id); });
+  addEventListener('load', () => setTimeout(() => (window.requestIdleCallback || setTimeout)(warmFigs), 2500), { once: true });
   const L = () => (document.documentElement.lang === 'ru' ? 'ru' : 'en');
   const tr = (o) => o[L()] || o.en;
 
