@@ -7,20 +7,20 @@
   <meta name="description" content="Obitel is a card journey game on your phone. Draw cards, answer through real-life objects, and seven guides turn your answers into insights for a book about you.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <canvas id="sky-bg" aria-hidden="true"></canvas>
+  <svg class="grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .95 0 0 0 0 .85 0 0 0 0 .7 0 0 0 .5 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
   <!-- Тексты подставляются из content.js (EN по умолчанию, RU по кнопке) -->
 
-  <!-- ── FIRST SCREEN: parallax landscape ── -->
-  <section class="scene" id="top">
+  <!-- ── FIRST SCREEN: the island in 3D (island.js) ── -->
+  <section class="scene" id="top" data-island>
     <nav class="nav">
       <div class="nav__side">
         <a href="#about" data-i18n="nav.about"></a>
-        <a href="#island" data-i18n="nav.island"></a>
         <a href="#houses" data-i18n="nav.houses"></a>
       </div>
       <a class="nav__logo" href="#top" aria-label="Obitel">
@@ -35,37 +35,25 @@
       </div>
     </nav>
 
-    <div class="layer layer--sky" data-depth="0"><i class="sun"></i><div class="stars"></div><i class="shoot"></i><i class="shoot shoot--2"></i></div>
-    <svg class="layer" data-depth="0.08" data-scroll="0.15" id="l-far"  viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
-    <svg class="layer layer--clouds" data-depth="0.14" data-scroll="0.25" id="l-clouds" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
+    <div class="island__stage">
+      <canvas aria-hidden="true"></canvas>
+      <canvas class="fireflies" id="fireflies" aria-hidden="true"></canvas>
+      <div class="island__card" aria-live="polite"></div>
+    </div>
 
-    <div class="title layer" data-depth="0.18" data-scroll="0.55">
+    <div class="title">
       <h1 data-i18n="hero.title"></h1>
       <p data-i18n="hero.sub"></p>
     </div>
 
-    <svg class="layer" data-depth="0.26" data-scroll="0.3"  id="l-mid"  viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
-    <svg class="layer" data-depth="0.5"  data-scroll="0.12" id="l-near" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
-    <canvas class="fireflies" id="fireflies" aria-hidden="true"></canvas>
-    <svg class="layer" data-depth="0.7"  data-scroll="0"    id="l-front" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"></svg>
-
-    <a class="scene__cta js-play" target="_blank" rel="noopener" data-i18n="hero.cta"></a>
+    <div class="scene__foot">
+      <p class="island__hint"></p>
+      <a class="scene__cta js-play" target="_blank" rel="noopener" data-i18n="hero.cta"></a>
+    </div>
     <a class="scroll-hint" href="#about"><span></span><em data-i18n="hero.scroll"></em></a>
   </section>
 
   <main>
-    <!-- ── THE ISLAND (3D) ── -->
-    <section class="sec island" id="island">
-      <p class="kicker" data-i18n="island.kicker"></p>
-      <h2 class="h2" data-i18n="island.h2"></h2>
-      <p class="lead" data-i18n="island.lead"></p>
-      <div class="island__stage">
-        <canvas aria-hidden="true"></canvas>
-        <p class="island__hint"></p>
-        <div class="island__card" aria-live="polite"></div>
-      </div>
-    </section>
-
     <!-- ── 01 ABOUT ── -->
     <section class="sec about" id="about">
       <p class="kicker" data-i18n="about.kicker"></p>
@@ -154,8 +142,8 @@
 
       <div class="stage" id="stage">
         <div class="stage__bg">
+          <i class="stage__place" id="h-place"></i>
           <i class="stage__glow"></i>
-          <svg class="stage__hills" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" id="stage-hills"></svg>
         </div>
 
         <div class="stage__info">
@@ -188,7 +176,7 @@
 
     <!-- ── FINAL ── -->
     <section class="world" id="world">
-      <svg class="world__hills" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" id="world-hills"></svg>
+      <i class="world__bg" aria-hidden="true"></i>
       <div class="world__text">
         <h2 class="h2" data-i18n="final.h2"></h2>
         <p data-i18n="final.p"></p>

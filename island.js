@@ -32,7 +32,7 @@
   const L = () => (document.documentElement.lang === 'ru' ? 'ru' : 'en');
   const tr = (o) => o[L()] || o.en;
 
-  const root = document.getElementById('island');
+  const root = document.querySelector('[data-island]');
   if (!root) return;
   const wrap = root.querySelector('.island__stage');
   const canvas = root.querySelector('canvas');

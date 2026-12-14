@@ -12,241 +12,19 @@ const src = (h, i) => `assets/heroes/${h.slug}-${i}.webp`;
 const $ = (id) => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ═══════════════ ГЕНЕРАТОР LOW-POLY ГОР ═══════════════ */
-let seed = 7;
-const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const mix = (a, b, t) => {
-  const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const [x, y] = [p(a), p(b)];
-  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
-};
-const poly = (pts, fill, extra = '') => `<polygon points="${pts.map((p) => p.join(',')).join(' ')}" fill="${fill}" ${extra}/>`;
-const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-
-function mountain({ x, y, w, base, light, shade, snow }) {
-  const P = [x, y], L = [x - w * (0.9 + rnd() * 0.2), base], R = [x + w * (0.9 + rnd() * 0.2), base];
-  const F = [x + w * (rnd() * 0.4 - 0.15), base];
-  const Q = [x - w * 0.45, y + (base - y) * (0.5 + rnd() * 0.15)];
-  const S = [x + w * 0.42, y + (base - y) * (0.45 + rnd() * 0.15)];
-  let s = '';
-  s += poly([L, P, Q], light);
-  s += poly([Q, P, F], mix(light, '#ffffff', 0.12));
-  s += poly([L, Q, F], mix(light, shade, 0.35));
-  s += poly([P, R, S], shade);
-  s += poly([P, S, F], mix(shade, light, 0.22));
-  s += poly([S, R, F], mix(shade, '#000000', 0.12));
-  if (snow) {
-    const t = 0.2, a = lerp(P, L, t), b = lerp(P, R, t * 0.9), m = lerp(P, F, t * 1.3);
-    s += poly([P, a, lerp(a, m, 0.5), m], snow);
-    s += poly([P, m, lerp(m, b, 0.5), b], mix(snow, shade, 0.4));
-  }
-  return s;
-}
-const range = (peaks, base, light, shade, snow) =>
-  peaks.map(([x, y, w]) => mountain({ x, y, w, base, light, shade, snow })).join('');
-
-const defs = `
-  <defs>
-    <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
-    <filter id="blur20"><feGaussianBlur stdDeviation="20"/></filter>
-    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f3b39a" stop-opacity="0"/><stop offset="1" stop-color="#f3b39a" stop-opacity=".55"/>
-    </linearGradient>
-    <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9c6ff" stop-opacity=".9"/>
-    </linearGradient>
-    <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#ffe2b0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="cliff" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3d2a5e"/><stop offset="1" stop-color="#1f1733"/>
-    </linearGradient>
-    <linearGradient id="toNight" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1f1733" stop-opacity="0"/><stop offset="1" stop-color="#1f1733"/>
-    </linearGradient>
-    <radialGradient id="lamp"><stop offset="0" stop-color="#ffe0a8"/><stop offset=".25" stop-color="#ffc77a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient>
-  </defs>`;
-
-/* сама Обитель — монастырь на вершине: скала, стена, колокольня и храмы с луковками */
-function monastery(x, y, k = 1) {
-  const C = { lit: '#7d5ca8', mid: '#5f4389', shade: '#432c63', roof: '#2f1d4a', rim: '#f5b08a', glass: '#ffd89a' };
-  const arch = (wx, wy, w, h, fill = C.glass, glow = true) =>
-    `<path d="M${wx} ${wy + h}V${wy + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${wy + h}Z" fill="${fill}"${glow ? ` filter="url(#glow)" class="win" style="animation-delay:-${(Math.random() * 6).toFixed(2)}s"` : ''}/>`;
-  // объём: светлая грань слева, тень справа
-  const block = (x1, x2, y1, y2, split = 0.58) => {
-    const m = x1 + (x2 - x1) * split;
-    return `<rect x="${x1}" y="${y1}" width="${m - x1}" height="${y2 - y1}" fill="${C.lit}"/>` +
-      `<rect x="${m}" y="${y1}" width="${x2 - m}" height="${y2 - y1}" fill="${C.shade}"/>` +
-      `<line x1="${x1 + 0.6}" y1="${y1}" x2="${x1 + 0.6}" y2="${y2}" stroke="${C.rim}" stroke-width="1.2" opacity=".55"/>`;
-  };
-  // луковичный купол на барабане
-  const dome = (cx, base, w, h, spire = 10) => {
-    const r = w / 2;
-    return `<path d="M${cx - r} ${base}C${cx - r * 1.45} ${base - h * 0.35} ${cx - r * 0.55} ${base - h * 0.7} ${cx} ${base - h}` +
-      `C${cx + r * 0.55} ${base - h * 0.7} ${cx + r * 1.45} ${base - h * 0.35} ${cx + r} ${base}Z" fill="${C.roof}"/>` +
-      `<path d="M${cx - r} ${base}C${cx - r * 1.45} ${base - h * 0.35} ${cx - r * 0.55} ${base - h * 0.7} ${cx} ${base - h}` +
-      `C${cx - r * 0.2} ${base - h * 0.62} ${cx - r * 0.55} ${base - h * 0.3} ${cx - r * 0.35} ${base}Z" fill="#6c4d96"/>` +
-      `<path d="M${cx - r} ${base}C${cx - r * 1.45} ${base - h * 0.35} ${cx - r * 0.55} ${base - h * 0.7} ${cx} ${base - h}" fill="none" stroke="${C.rim}" stroke-width="1.2" opacity=".7"/>` +
-      `<line x1="${cx}" y1="${base - h}" x2="${cx}" y2="${base - h - spire}" stroke="${C.roof}" stroke-width="1.6"/>` +
-      `<line x1="${cx - 3}" y1="${base - h - spire * 0.6}" x2="${cx + 3}" y2="${base - h - spire * 0.6}" stroke="${C.roof}" stroke-width="1.4"/>`;
-  };
-
-  return `<g transform="translate(${x} ${y}) scale(${k})">
-    <polygon class="beam" points="-14,-150 14,-150 80,-470 -80,-470" fill="url(#beam)" opacity=".45"/>
-    <ellipse cx="0" cy="-58" rx="130" ry="80" fill="url(#lamp)" opacity=".28"/>
-
-    <!-- скала -->
-    <polygon points="-104,26 -74,2 -40,-6 0,-10 46,-6 78,4 106,28 62,44 0,50 -64,42" fill="#3a2656"/>
-    <polygon points="-74,2 -40,-6 0,-10 -8,14 -62,20 -104,26" fill="#6a4b8c"/>
-    <polygon points="0,-10 46,-6 78,4 106,28 44,24 -8,14" fill="#4a3168"/>
-    <polygon points="-62,20 -8,14 44,24 0,50 -64,42 -104,26" fill="#2c1d45"/>
-    <polyline points="-104,26 -74,2 -40,-6 0,-10" fill="none" stroke="${C.rim}" stroke-width="1.4" opacity=".6"/>
-
-
-    <!-- стена с арками -->
-    <rect x="-80" y="-24" width="164" height="20" fill="${C.mid}"/>
-    <rect x="-80" y="-27" width="164" height="4" fill="${C.roof}"/>
-    ${[-70, -52, 24, 42, 60].map((ax) => arch(ax, -19, 8, 13, '#2a1b40', false)).join('')}
-    ${[-70, -52, 24, 42, 60].map((ax) => arch(ax + 2, -16, 4, 9, C.glass, true)).join('')}
-
-    <!-- левая часовня со скатной крышей -->
-    ${block(-72, -38, -60, -27)}
-    <polygon points="-77,-60 -55,-84 -33,-60" fill="${C.roof}"/>
-    <polyline points="-77,-60 -55,-84" fill="none" stroke="${C.rim}" stroke-width="1.2" opacity=".6"/>
-    <line x1="-55" y1="-84" x2="-55" y2="-94" stroke="${C.roof}" stroke-width="1.6"/><line x1="-58" y1="-90" x2="-52" y2="-90" stroke="${C.roof}" stroke-width="1.4"/>
-    ${arch(-59, -52, 8, 16)}
-
-    <!-- правый храм с куполом -->
-    ${block(18, 60, -64, -27)}
-    <polygon points="14,-64 39,-72 64,-64" fill="${C.roof}"/>
-    ${block(30, 48, -84, -70, 0.55)}
-    ${dome(39, -84, 22, 28, 12)}
-    ${arch(24, -56, 7, 16)}${arch(40, -56, 7, 16)}${arch(36, -81, 6, 9)}
-
-    <!-- колокольня -->
-    ${block(-14, 14, -76, -27)}
-    ${block(-10, 10, -108, -76)}
-    <rect x="-16" y="-79" width="32" height="4" fill="${C.roof}"/>
-    <rect x="-12" y="-111" width="24" height="4" fill="${C.roof}"/>
-    ${block(-6, 6, -122, -110, 0.5)}
-    ${dome(0, -122, 15, 24, 14)}
-    <circle cx="0" cy="-163" r="3" fill="${C.glass}" filter="url(#glow)"/>
-    ${arch(-5, -103, 10, 20)}
-    <line x1="0" y1="-98" x2="0" y2="-83" stroke="${C.roof}" stroke-width="1.2"/>
-    ${arch(-4, -66, 8, 13)}
-    <path d="M-7 -4V-20a7 7 0 0 1 14 0V-4Z" fill="${C.glass}" filter="url(#glow)"/>
-    <path d="M-7 -4V-20a7 7 0 0 1 14 0V-4Z" fill="none" stroke="${C.roof}" stroke-width="1.6"/>
-  </g>`;
-}
-
-function lantern(x, y, h = 46) {
-  return `<g><circle class="lamp-glow" style="animation-delay:-${(Math.random() * 4).toFixed(2)}s" cx="${x}" cy="${y - h}" r="38" fill="url(#lamp)"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y - h}" stroke="#1d132e" stroke-width="3"/>
-    <rect x="${x - 4}" y="${y - h - 6}" width="8" height="10" fill="#ffe2a8"/></g>`;
-}
-
-function cliff(points, rim) {
-  const pts = points.map((p) => p.join(',')).join(' ');
-  let facets = '';
-  for (let i = 1; i < points.length - 2; i += 2) {
-    const a = points[i], b = points[i + 1], c = [Math.min(a[0], b[0]) - 60 - rnd() * 60, (a[1] + b[1]) / 2 + 60];
-    facets += poly([a, b, c], 'rgba(255,255,255,.05)');
-  }
-  return `<polygon points="${pts}" fill="url(#cliff)"/>${facets}
-    <polyline points="${rim.map((p) => p.join(',')).join(' ')}" fill="none" stroke="#f5ad84" stroke-width="3" opacity=".75"/>`;
-}
-
-/* ── слои сцены ── */
-function buildScene() {
-  seed = 11;
-  $('l-far').innerHTML = defs +
-    range([[180, 300, 330], [560, 360, 300], [930, 230, 380], [1300, 320, 330], [1580, 280, 300]], 700, '#dcc3e6', '#9f86c2', '#fbefff') +
-    `<rect x="0" y="380" width="1600" height="340" fill="url(#haze)"/>`;
-
-  let clouds = defs;
-  [[200, 560, 260, 40, .55], [520, 610, 320, 44, .6], [900, 590, 360, 46, .55], [1280, 600, 300, 40, .6],
-   [1500, 540, 220, 30, .45], [700, 520, 220, 26, .4], [80, 620, 240, 34, .5]].forEach(([cx, cy, rx, ry, o], i) => {
-    clouds += `<g class="cloud" style="animation-delay:-${i * 7}s"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${i % 2 ? '#fff1f0' : '#f6cfd6'}" opacity="${o}" filter="url(#blur20)"/></g>`;
-  });
-  const bird = (dx, dy, sc, d) => `<g transform="translate(${dx} ${dy}) scale(${sc})"><path class="wing" style="animation-delay:${d}s" d="M0 0Q6-7 12 0Q18-7 24 0" fill="none" stroke="#3b2758" stroke-width="2.2" stroke-linecap="round"/></g>`;
-  clouds += `<g class="birds">${bird(0, 0, 1, 0)}${bird(34, -14, .8, .2)}${bird(26, 18, .7, .35)}${bird(62, 4, .6, .1)}</g>`;
-  clouds += `<g class="birds birds--late">${bird(0, 0, .7, .15)}${bird(26, -10, .55, .3)}</g>`;
-  $('l-clouds').innerHTML = clouds;
-
-  seed = 5;
-  $('l-mid').innerHTML = defs +
-    range([[140, 520, 300], [470, 560, 250], [1130, 560, 260], [1470, 500, 300]], 840, '#b58cc2', '#6c4d92') +
-    mountain({ x: 800, y: 500, w: 320, base: 840, light: '#c497c8', shade: '#73519a' }) +
-    `<rect x="796" y="540" width="9" height="310" fill="url(#fall)" opacity=".55"/>
-     <rect x="799.5" y="540" width="2" height="310" fill="#fff" opacity=".6"/>
-     <line class="flow" x1="798.5" y1="548" x2="798.5" y2="850" stroke="#fff" stroke-width="1.6" stroke-dasharray="16 22"/>
-     <line class="flow flow--b" x1="802.5" y1="548" x2="802.5" y2="850" stroke="#e6ecff" stroke-width="1.2" stroke-dasharray="10 30"/>
-     <ellipse class="mist" cx="801" cy="840" rx="70" ry="16" fill="#fff" opacity=".55" filter="url(#blur8)"/>` +
-    monastery(800, 504, 0.85) +
-    `<rect x="0" y="700" width="1600" height="200" fill="url(#haze)" opacity=".6"/>`;
-
-  seed = 3;
-  const leftPts = [[-60, 900], [-60, 250], [80, 290], [170, 380], [250, 470], [300, 560], [360, 640], [420, 760], [480, 900]];
-  const rim = leftPts.slice(2, 8);
-  const left = cliff(leftPts, rim) + lantern(250, 470) + lantern(300, 560) + lantern(362, 642) + lantern(420, 760);
-  $('l-near').innerHTML = defs + left + `<g transform="translate(1600 0) scale(-1 1)">${left}</g>`;
-
-  seed = 9;
-  let rocks = '';
-  [[420, 880, 110, 60], [600, 900, 90, 44], [760, 905, 60, 30], [860, 902, 70, 34], [1010, 896, 100, 50], [1180, 885, 120, 62],
-   [250, 900, 140, 70], [1360, 900, 150, 74]].forEach(([x, y, w, h]) => {
-    const top = [x + (rnd() - 0.5) * w * 0.4, y - h];
-    rocks += poly([[x - w, y], top, [x + w, y]], '#3a2756') + poly([[x - w, y], top, [x - w * 0.1, y]], '#7c5a9e') +
-      poly([top, [x + w * 0.2, y - h * 0.3], [x + w, y]], '#2a1c42');
-  });
-  $('l-front').innerHTML = defs +
-    `<path d="M760 900 Q790 860 801 850 Q812 860 850 900Z" fill="#c9d2ff" opacity=".7"/>` + rocks +
-    `<rect x="0" y="780" width="1600" height="120" fill="url(#toNight)"/>`;
-
-  const stars = document.querySelector('.stars');
-  for (let i = 0; i < 70; i++) {
-    const s = document.createElement('i');
-    s.style.cssText = `left:${rnd() * 100}%;top:${rnd() * 100}%;opacity:${0.3 + rnd() * 0.7};animation-delay:-${rnd() * 4}s`;
-    stars.appendChild(s);
-  }
-}
-
-function buildHills() {
-  seed = 21;
-  $('stage-hills').innerHTML = defs +
-    range([[150, 250, 320], [560, 300, 280], [980, 220, 340], [1420, 270, 320]], 520, '#6d4f93', '#3c2a5c') +
-    `<rect x="0" y="400" width="1600" height="100" fill="url(#toNight)" opacity=".6"/>`;
-  seed = 33;
-  $('world-hills').innerHTML = defs +
-    range([[120, 240, 300], [480, 280, 260], [1120, 270, 280], [1480, 230, 300]], 520, '#8b5f95', '#4a3266') +
-    mountain({ x: 800, y: 170, w: 320, base: 520, light: '#9c6ba3', shade: '#553a75' }) +
-    monastery(800, 174, 0.7) +
-    `<rect x="0" y="380" width="1600" height="120" fill="url(#toNight)"/>`;
-}
-
-/* ═══════════════ ПАРАЛЛАКС ═══════════════ */
-function parallax() {
-  const layers = [...document.querySelectorAll('.scene [data-depth]')];
-  const title = document.querySelector('.title');
-  let mx = 0, my = 0, tx = 0, ty = 0;
-  addEventListener('pointermove', (e) => {
-    mx = (e.clientX / innerWidth) * 2 - 1;
-    my = (e.clientY / innerHeight) * 2 - 1;
-  });
+/* ═══════════════ ПЕРВЫЙ ЭКРАН: заголовок тает при прокрутке ═══════════════ */
+function heroFade() {
+  const title = document.querySelector('.title'), foot = document.querySelector('.scene__foot');
   const tick = () => {
-    tx += (mx - tx) * 0.06; ty += (my - ty) * 0.06;
-    const sy = scrollY;
-    if (sy < innerHeight * 1.2) {
-      layers.forEach((l) => {
-        const d = +l.dataset.depth, s = +(l.dataset.scroll || 0);
-        l.style.transform = `translate3d(${-tx * d * 60}px, ${-ty * d * 26 + sy * s}px, 0)`;
-      });
-      title.style.opacity = Math.max(0, 1 - sy / (innerHeight * 0.55));
-    }
-    requestAnimationFrame(tick);
+    const k = Math.max(0, 1 - scrollY / (innerHeight * 0.5));
+    title.style.opacity = k; foot.style.opacity = k;
+    title.style.translate = `0 ${-scrollY * 0.25}px`;
   };
-  if (!reduced) tick();
+  addEventListener('scroll', tick, { passive: true }); tick();
 }
+
+/* место героя на карте острова (доли картинки) — фон сцены героя */
+const PLACE = { zen: [0.2, 0.42], ever: [0.43, 0.22], prisma: [0.24, 0.68], techpriest: [0.6, 0.57], virgilia: [0.74, 0.46], phoenix: [0.49, 0.8], toxic: [0.8, 0.74] };
 
 /* ═══════════════ ПРОВОДНИКИ ═══════════════ */
 function heroes() {
@@ -276,6 +54,8 @@ function heroes() {
     cur = (i + HEROES.length) % HEROES.length;
     const h = HEROES[cur];
     stage.style.setProperty('--c', h.c);
+    const pl = PLACE[h.slug] || [0.5, 0.5];
+    $('h-place').style.backgroundPosition = `${pl[0] * 100}% ${pl[1] * 100}%`;
     $('h-no').textContent = String(cur + 1).padStart(2, '0');
     $('h-name').textContent = h.name;
     $('h-role').textContent = `${C().houses.house} · ${t(h.word)}`;
@@ -315,7 +95,7 @@ function heroes() {
     const r = stage.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
     fig.style.transform = `translate(${px * 18}px, ${py * 8}px)`;
-    stage.querySelector('.stage__hills').style.transform = `translateX(${-px * 30}px)`;
+    $('h-place').style.translate = `${-px * 24}px ${-py * 12}px`;
   });
 
   show(0);
@@ -480,9 +260,7 @@ document.querySelectorAll('.lang button').forEach((b) => (b.onclick = () => appl
 document.querySelectorAll('.js-play').forEach((a) => (a.href = PLAY_URL));
 
 applyLang(lang);
-buildScene();
-buildHills();
-parallax();
+heroFade();
 heroes();
 rerenderHero();
 reveal();
