@@ -70,6 +70,7 @@ function heroes() {
     setView(keepView ? view : 1, !keepView);
   }
   rerenderHero = () => show(cur, true);
+  window.obitelShowHero = (slug) => { const i = HEROES.findIndex((h) => h.slug === slug); if (i >= 0) show(i); };
 
   $('prev').onclick = () => show(cur - 1);
   $('next').onclick = () => show(cur + 1);

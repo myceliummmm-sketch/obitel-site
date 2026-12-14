@@ -28,7 +28,15 @@
     back: { en: '← Back to the island', ru: '← Ко всему острову' },
     hint: { en: 'Tap a light to fly to a hero', ru: 'Нажми на огонёк — и подлетишь к герою' },
     hintMobile: { en: 'Swipe the island · tap a light', ru: 'Листай остров · жми на огонёк' },
+    meet: { en: 'Meet the hero →', ru: 'Познакомиться →' },
+    play: { en: 'Start with him →', ru: 'Начать с ним →' },
+    house: { en: 'House', ru: 'Дом' },
+    oracleQ: { en: 'Who are you?', ru: 'Кто ты?' },
   };
+  /* фигура героя: вырезанные ростовые картинки из assets/heroes, у Оракула — портрет в арке */
+  const heroOf = (id) => (typeof HEROES !== 'undefined' ? HEROES.find((h) => h.slug === id) : null);
+  const figSrc = (id) => (id === 'oracle' ? 'assets/heroes/oracle-portrait.webp' : `assets/heroes/${id}-1.webp`);
+  SPOTS.forEach((s) => { new Image().src = figSrc(s.id); });
   const L = () => (document.documentElement.lang === 'ru' ? 'ru' : 'en');
   const tr = (o) => o[L()] || o.en;
 
@@ -38,6 +46,9 @@
   const canvas = root.querySelector('canvas');
   const card = root.querySelector('.island__card');
   const hint = root.querySelector('.island__hint');
+  const fig = document.createElement('div'); fig.className = 'island__hero'; fig.setAttribute('aria-hidden', 'true');
+  const figImg = document.createElement('img'); figImg.alt = ''; fig.appendChild(figImg);
+  card.parentNode.insertBefore(fig, card);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---- состояние камеры: центр (в долях картинки), приближение, наклон ---- */
@@ -80,8 +91,19 @@
   function fillCard(i) {
     const s = SPOTS[i];
     card.style.setProperty('--c', s.c);
-    card.innerHTML = `<p class="island__place">${tr(s.place)}</p><h3>${tr(s.name)}</h3><p>${tr(s.t)}</p><button class="island__back">${tr(UI.back)}</button>`;
+    const h = heroOf(s.id);
+    const word = h ? `${tr(UI.house)} · ${tr(h.word)}` : tr({ en: 'Guide', ru: 'Проводник' });
+    const q = h ? tr(h.q) : tr(UI.oracleQ);
+    card.innerHTML = `<p class="island__place">${tr(s.place)} <i>·</i> ${word}</p><h3>${tr(s.name)}</h3>
+      <p class="island__q">${q}</p><p>${tr(s.t)}</p>
+      <div class="island__acts">${h ? `<button class="island__meet">${tr(UI.meet)}</button>` : `<a class="island__meet" target="_blank" rel="noopener" href="${(document.querySelector('.js-play') || {}).href || '#'}">${tr(UI.play)}</a>`}
+      <button class="island__back">${tr(UI.back)}</button></div>`;
     card.querySelector('.island__back').onclick = close;
+    const meet = card.querySelector('button.island__meet');
+    if (meet) meet.onclick = () => { if (window.obitelShowHero) window.obitelShowHero(s.id); const st = document.getElementById('stage'); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    fig.className = 'island__hero' + (s.id === 'oracle' ? ' island__hero--arch' : '');
+    fig.style.setProperty('--c', s.c);
+    figImg.src = figSrc(s.id); figImg.alt = tr(s.name);
   }
   function open(i) {
     active = i; const s = SPOTS[i];
