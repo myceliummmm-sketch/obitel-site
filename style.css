@@ -667,3 +667,37 @@ main { position: relative; }
 .island__q::before, .stage__q::before { content: none !important; }
 .island__bubble .island__q { font-size: 18px !important; margin: 2px 0 10px; }
 .stage__q { max-width: 30ch; margin-top: 12px; line-height: 1.3; }
+
+/* ════════════ ПАЛИТРА ШАПКИ: тёплые сумерки острова (сливовый, умбра, терракота, янтарь) ════════════ */
+:root {
+  --night: #2a1f26;
+  --night-2: #3a2b30;
+  --sea: #2e2622;
+  --ink: #f6ead6;
+  --soft: #e2d0b8;
+  --dim: #a8958a;
+  --peach: #f2b46c;
+  --lav: #e0a48a;
+  --line: rgba(242, 180, 108, .22);
+  --panel: linear-gradient(165deg, rgba(120, 86, 72, .42), rgba(58, 40, 42, .5));
+}
+body { background: linear-gradient(180deg, #2f2329 0%, #3a2a2c 30%, #3f2e2a 55%, #35282a 80%, #2a1f24 100%); }
+.scene, .island__stage { background-color: #4a3a3e; }
+.part { background: linear-gradient(160deg, rgba(224, 164, 138, .12), rgba(58, 40, 42, .2) 70%); }
+.coin { background: linear-gradient(160deg, rgba(242, 180, 108, .12), rgba(58, 40, 42, .2) 70%); }
+.rooms i { background: linear-gradient(180deg, rgba(224, 164, 138, .14), transparent); }
+.polaroid__img { background: linear-gradient(180deg, #7a5a62, #e09a66); }
+.stage { background: #3a2b2c; }
+.stage__bg::after { background: linear-gradient(90deg, rgba(42, 31, 36, .95) 0%, rgba(42, 31, 36, .72) 38%, rgba(42, 31, 36, .12) 75%), linear-gradient(0deg, rgba(42, 31, 36, .8), transparent 40%); }
+.stage__arrow { background: rgba(42, 31, 36, .5); }
+.roster button { background: rgba(246, 234, 214, .04); }
+.world { background: linear-gradient(180deg, #2a1f24 0%, #5a3e48 45%, #b27a6e 75%, #eaa27a 100%); }
+.world::before { background: linear-gradient(180deg, #35282a 0%, rgba(53, 40, 42, .3) 35%, rgba(42, 31, 36, .5) 70%, #2a1f24 100%); }
+.foot { background: #1f171b; }
+.island__card:not(.island__bubble) { background: rgba(48, 34, 38, .86); }
+.island__close, .island__hint { background: rgba(42, 30, 32, .8); }
+.island__close:hover { background: rgba(70, 50, 50, .95); }
+.who__item { background: var(--panel); }
+@media (max-width: 700px) {
+  .stage__bg::after { background: linear-gradient(180deg, rgba(42, 31, 36, .9) 0%, rgba(42, 31, 36, .45) 45%, rgba(42, 31, 36, .2) 100%); }
+}
