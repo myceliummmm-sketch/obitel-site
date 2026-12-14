@@ -22,7 +22,7 @@ const CONTENT = {
     about: {
       kicker: '01 &nbsp;—&nbsp; ABOUT',
       h2: 'A game where you discover yourself and find your people',
-      lead: 'Obitel is an island where seven heroes and the Oracle live. Every day the Oracle draws you three cards, and the island's big story unfolds episode by episode. The heroes turn your answers into insights — pages pasted into a book about&nbsp;you.',
+      lead: 'Obitel is an island where seven heroes and the Oracle live. Every day the Oracle draws you three cards, and the island’s big story unfolds episode by episode. The heroes turn your answers into insights — pages pasted into a book about&nbsp;you.',
       stats: [
         ['3', 'daily cards from the Oracle'],
         ['7', 'heroes — seven decks'],
