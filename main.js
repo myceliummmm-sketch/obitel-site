@@ -23,6 +23,69 @@ function heroFade() {
   addEventListener('scroll', tick, { passive: true }); tick();
 }
 
+/* дорожка эпизодов как в апке: огонёк идёт по петле, поля по очереди открываются и проходятся */
+function episodePath() {
+  const box = document.querySelector('.epath');
+  if (!box) return;
+  const SWAY = [0, -1, 1, 0, -1, 1, 0], STEP_MS = 1500, HOLD_MS = 2600;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false, t0 = 0, len = 0, pts = [], built = null;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !t0) t0 = performance.now(); }).observe(box);
+  function layout() {
+    const eps = [...box.querySelectorAll('.ep')], svg = box.querySelector('.epath__svg');
+    if (!eps.length) return;
+    const W = box.clientWidth, vert = W < 620, PAD = vert ? 92 : 96;
+    let H;
+    if (vert) {
+      const step = 150, amp = Math.min(80, W * 0.24); H = 70 + step * 6 + PAD + 40;
+      pts = eps.map((_, i) => [W / 2 + SWAY[i] * amp, 60 + i * step]);
+    } else {
+      H = 300; const gap = (W - 150) / 6;
+      pts = eps.map((_, i) => [75 + i * gap, 110 + SWAY[i] * 42]);
+    }
+    box.style.height = H + 'px';
+    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    let d = `M ${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [ax, ay] = pts[i - 1], [bx, by] = pts[i];
+      d += vert ? ` C ${ax} ${ay + 80}, ${bx} ${by - 80}, ${bx} ${by}` : ` C ${ax + (bx - ax) * 0.55} ${ay}, ${bx - (bx - ax) * 0.55} ${by}, ${bx} ${by}`;
+    }
+    box.querySelectorAll('path').forEach((p) => p.setAttribute('d', d));
+    const lit = box.querySelector('.epath__lit'); len = lit.getTotalLength();
+    lit.style.strokeDasharray = len;
+    /* длина пути до каждого поля */
+    pts.forEach((p, i) => {
+      eps[i].style.left = p[0] + 'px'; eps[i].style.top = p[1] + 'px';
+      let lo = 0, hi = len; for (let k = 0; k < 24; k++) { const m = (lo + hi) / 2, q = lit.getPointAtLength(m); (vert ? q.y < p[1] : q.x < p[0]) ? (lo = m) : (hi = m); }
+      p.at = i === 0 ? 0 : i === pts.length - 1 ? len : lo;
+    });
+    built = box.firstElementChild;
+  }
+  addEventListener('resize', layout);
+  function frame(t) {
+    if (box.firstElementChild !== built) layout();
+    const eps = box.querySelectorAll('.ep'), lit = box.querySelector('.epath__lit'), orb = box.querySelector('.epath__orb');
+    if (eps.length && len) {
+      const n = eps.length, cycle = n * STEP_MS + HOLD_MS;
+      /* f — сколько полей пройдено, дробно */
+      const f = still ? 2 : !t0 ? 0 : Math.min(n - 1, (((t - t0) % cycle) / STEP_MS));
+      const k = Math.floor(f), frac = f - k, move = Math.min(1, frac / 0.55);
+      const ease = move < .5 ? 2 * move * move : 1 - Math.pow(-2 * move + 2, 2) / 2;
+      const at = k >= n - 1 ? len : pts[k].at + (pts[k + 1].at - pts[k].at) * ease;
+      lit.style.strokeDashoffset = len - at;
+      const q = lit.getPointAtLength(at);
+      orb.style.transform = `translate(${q.x}px, ${q.y}px)`;
+      orb.style.setProperty('--g', getComputedStyle(eps[Math.min(n - 1, k + (move >= 1 ? 1 : 0))]).getPropertyValue('--g'));
+      eps.forEach((e, i) => {
+        const st = i < k ? 'done' : i === k ? (k === n - 1 || move > 0.02 ? 'done' : 'open') : i === k + 1 && move >= 1 ? 'open' : 'lock';
+        if (e.dataset.st !== st) e.dataset.st = st;
+      });
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
 /* лента карт: сама медленно едет влево-вправо, на наведении/касании стоит, можно тянуть мышью или пальцем */
 function deckDrift() {
   const deck = document.querySelector('.deck');
@@ -253,7 +316,7 @@ function tilt() {
 
 /* ═══════════════ ПОЯВЛЕНИЕ ═══════════════ */
 function reveal() {
-  const els = document.querySelectorAll('.kicker, .h2, .lead, .stats, .essence, .modes, .steps, .mcard, .deck, .coins, .stage, .roster, .who__grid, .world__text, .deco-star');
+  const els = document.querySelectorAll('.kicker, .h2, .lead, .stats, .essence, .modes, .steps, .mcard, .deck, .epath, .coins, .stage, .roster, .who__grid, .world__text, .deco-star');
   els.forEach((el) => el.classList.add('reveal'));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) {
@@ -293,6 +356,16 @@ const RENDER = {
   },
   parts: (c) => c.mech.cards.parts.map(([h, p], i) => `<div class="part"><span>0${i + 1}</span><h4>${h}</h4><p>${p}</p></div>`).join(''),
   insights: (c) => c.mech.insights.list.map((li) => `<li>${li}</li>`).join(''),
+  epath: (c) => {
+    const P = c.mech.story.path, GLOW = ['#f4b48a', '#8a6ad8', '#3fa04e', '#9cc4f0', '#eeb0bc', '#d8402e', '#1f9a9a'];
+    const icon = (i) => (i === 0 ? '<img class="ep__icon ep__icon--key" src="assets/path/ktoya-key.webp" alt="">' : i === 1 ? '<img class="ep__icon" src="assets/path/act2-flacon.webp" alt="">' : '');
+    return `<svg class="epath__svg"><path class="epath__all"/><path class="epath__lit"/></svg><i class="epath__orb"></i>` +
+      P.titles.map((t, i) => `<div class="ep" style="--g:${GLOW[i]}"><div class="ep__pad"><i class="ep__breath"></i>
+        <img class="ep__img ep__img--lock" src="assets/path/act-lock.webp" alt=""><img class="ep__img ep__img--open" src="assets/path/act-open.webp" alt="">
+        <img class="ep__img ep__img--done" src="assets/path/act-done.webp" alt="">${icon(i)}</div>
+        <p class="ep__n">${P.ep} ${i + 1}</p><p class="ep__t">${t}</p></div>`).join('') +
+      `<p class="epath__next">${P.next} →</p>`;
+  },
   storyList: (c) => c.mech.story.list.map((li) => `<li>${li}</li>`).join(''),
   economy: (c) => c.economy.items.map(([icon, name, what, rule, soon]) => `
     <div class="coin${soon ? ' coin--soon' : ''}">
@@ -333,6 +406,7 @@ applyLang(lang);
 heroFade();
 mobileBar();
 deckDrift();
+episodePath();
 heroes();
 rerenderHero();
 reveal();

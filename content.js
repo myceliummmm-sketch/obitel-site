@@ -105,6 +105,7 @@ const CONTENT = {
           'Episode 2 “Spirits of feelings” — you learn to tell your feelings apart: the game shows eight basic ones, from joy to anticipation.',
           'Then five more episodes of season one, and after that season two.',
         ],
+        path: { ep: 'episode', titles: ['Who am I?', 'Spirits of feelings', 'The Garden', 'Soon', 'Soon', 'Soon', 'Soon'], next: 'Season two' },
       },
     },
     economy: {
@@ -245,6 +246,7 @@ const CONTENT = {
           'Эпизод 2 «Духи чувств» — учишься различать свои чувства: игра показывает восемь основных, от радости до ожидания.',
           'Дальше — ещё пять эпизодов первого сезона, потом второй сезон.',
         ],
+        path: { ep: 'эпизод', titles: ['Кто я?', 'Духи чувств', 'Сад', 'Скоро', 'Скоро', 'Скоро', 'Скоро'], next: 'Второй сезон' },
       },
     },
     economy: {
