@@ -23,6 +23,18 @@ function heroFade() {
   addEventListener('scroll', tick, { passive: true }); tick();
 }
 
+/* мобильная нижняя кнопка: видна после первого экрана, прячется у финала */
+function mobileBar() {
+  const bar = document.querySelector('.mbar'), world = document.getElementById('world');
+  if (!bar) return;
+  const tick = () => {
+    const past = scrollY > innerHeight * 0.85;
+    const atEnd = world && world.getBoundingClientRect().top < innerHeight * 0.9;
+    bar.classList.toggle('on', past && !atEnd);
+  };
+  addEventListener('scroll', tick, { passive: true }); tick();
+}
+
 /* место героя на карте острова (доли картинки) — фон сцены героя */
 const PLACE = { zen: [0.2, 0.42], ever: [0.43, 0.22], prisma: [0.24, 0.68], techpriest: [0.6, 0.57], virgilia: [0.74, 0.46], phoenix: [0.49, 0.8], toxic: [0.8, 0.74] };
 
@@ -263,6 +275,7 @@ document.querySelectorAll('.js-play').forEach((a) => (a.href = PLAY_URL));
 
 applyLang(lang);
 heroFade();
+mobileBar();
 heroes();
 rerenderHero();
 reveal();

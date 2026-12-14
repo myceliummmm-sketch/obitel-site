@@ -583,3 +583,81 @@ main { position: relative; }
 }
 .island__hero:not(.island__hero--arch) { aspect-ratio: auto; width: auto; }
 .island__hero:not(.island__hero--arch) img { max-width: none; }
+
+/* ════════════════════ МОБИЛЬНАЯ ВЕРСИЯ ════════════════════ */
+.mbar { display: none; }
+@media (max-width: 700px) {
+  /* ритм: короче отступы, компактнее заголовки */
+  .sec { padding: 72px 20px 8px; }
+  .h2 { font-size: clamp(32px, 9vw, 40px); line-height: 1.06; }
+  .lead { margin-top: 18px; font-size: 16px; }
+  .kicker { font-size: 10px; letter-spacing: .28em; }
+  .deco-star { display: none; }
+  .stats { margin-top: 36px; }
+  .stat { padding: 20px 14px 20px 0; }
+  .stat + .stat { padding-left: 14px; }
+  .stat b { font-size: 52px; }
+  .stat span { font-size: 13px; }
+  .essence { margin-top: 36px; }
+  .steps { margin-top: 36px; gap: 22px; }
+  .steps h3 { font-size: 20px; }
+  .steps p { font-size: 14.5px; }
+  .mcard { margin-top: 40px; padding-top: 28px; gap: 14px; }
+  .mcard__title { font-size: 34px; }
+  .mcard__text { font-size: 15.5px; }
+  .fan { height: 150px; margin-top: 18px; }
+  .fan__card { width: 88px; height: 132px; }
+  .rooms { display: none; }
+  .polaroid { max-width: 200px; }
+
+  /* карусели со свайпом вместо длинных колонок: типы карт, доступ, «для кого» */
+  .parts, .coins, .who__grid {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    margin-left: -20px; margin-right: -20px; padding: 6px 20px 14px; scrollbar-width: none; }
+  .parts::-webkit-scrollbar, .coins::-webkit-scrollbar, .who__grid::-webkit-scrollbar { display: none; }
+  .part, .coin, .who__item { flex: 0 0 76%; scroll-snap-align: start; }
+  .part { padding: 20px 18px; }
+  .coin { padding: 24px 20px; }
+  .coin h3 { font-size: 26px; }
+  .coins { margin-top: 32px; }
+  .who__grid { margin-top: 32px; gap: 16px; }
+  .who__item { flex-basis: 82%; padding: 20px 18px; border: 1px solid var(--line); border-top: 2px solid var(--peach); border-radius: 16px; background: var(--panel); }
+  .who__item p { font-size: 20px; }
+  .who { padding-bottom: 80px; }
+  /* подсказка «листай» у каруселей */
+  .parts::after, .coins::after, .who__grid::after { content: ""; flex: 0 0 4px; }
+
+  /* блок героев: ниже сцена, ракурсы в одну строку */
+  .stage { margin-top: 32px; border-radius: 18px; }
+  .stage__info { padding: 22px 20px 0; }
+  .stage__name { font-size: 46px; }
+  .stage__q { font-size: 22px; margin-top: 14px; }
+  .stage__role { margin-top: 12px; }
+  .stage__views { flex-wrap: nowrap; overflow-x: auto; margin-top: 18px; scrollbar-width: none; }
+  .stage__views button { white-space: nowrap; }
+  .stage__figure { height: 380px; padding-top: 10px; }
+  .stage__arrow { top: 22px; width: 42px; height: 42px; }
+  .stage__arrow--prev { right: 70px; }
+  .stage__arrow--next { right: 18px; }
+  .roster { grid-template-columns: repeat(7, 70px); gap: 8px; margin: 12px -20px 0; padding: 0 20px 6px; scrollbar-width: none; }
+  .roster button { height: 100px; }
+
+  /* финал */
+  .world { height: auto; min-height: 88svh; padding: 80px 0 120px; }
+  .world__text > p { font-size: 19px; }
+  .foot { padding-bottom: calc(26px + env(safe-area-inset-bottom)); font-size: 10px; letter-spacing: .18em; }
+
+  /* нижняя кнопка «Играть» */
+  .mbar { position: fixed; z-index: 50; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 22px; border-radius: 999px; background: var(--peach); color: #2a1a12; font: 600 14px var(--body); letter-spacing: .12em; text-transform: uppercase;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .25) inset;
+    transform: translateY(140%); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .mbar.on { transform: none; }
+  .mbar i { font-style: normal; font-size: 18px; }
+  body { padding-bottom: 0; }
+}
+@media (max-width: 860px) {
+  .mcard > *, .mcard__body, .insight > * { min-width: 0; }
+  html, body { overflow-x: clip; }
+}
+@media (max-width: 700px) { .parts, .coins, .who__grid { scroll-padding-left: 20px; } }
