@@ -215,6 +215,7 @@ function reveal() {
 const ICONS = {
   crystal: '<svg viewBox="0 0 48 48"><path d="M24 4 40 18 24 44 8 18Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 18h32M24 4l-7 14 7 26 7-26Z" fill="none" stroke="currentColor" stroke-width="1"/></svg>',
   key: '<svg viewBox="0 0 48 48"><circle cx="16" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M24 24h18M36 24v6M41 24v4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  card: '<svg viewBox="0 0 48 48"><rect x="9" y="12" width="20" height="28" rx="3" transform="rotate(-12 19 26)" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="19" y="8" width="20" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M29 16l2.2 4.6 5 .6-3.7 3.4 1 5L29 27l-4.5 2.6 1-5-3.7-3.4 5-.6Z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
   plus: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M24 16v16M16 24h16" stroke="currentColor" stroke-width="1.6"/></svg>',
 };
 const RENDER = {
