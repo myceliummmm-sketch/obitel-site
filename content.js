@@ -35,7 +35,7 @@ const CONTENT = {
           list: ['3 cards a day, a new one every 8 hours', 'Cards come from seven heroes, each with a theme', 'Any card can be skipped'] },
         story: { tag: 'Episodes · like a series', title: 'The story',
           text: 'The island’s lighthouse has gone dark, and only you can light it again. In episodes you help the heroes, make decisions — and find out who you are.',
-          list: ['Episode 1 “Who am I?” — free', 'Episode 2 “Spirits of feelings” — learning to read your feelings', '7 episodes in season one'] },
+          list: ['Episode 1 “Who am I?” — meet the island and its heroes', 'Episode 2 “Spirits of feelings” — learning to read your feelings', '7 episodes in season one'] },
       },
       essenceTitle: 'The point',
       essence: [
@@ -55,7 +55,7 @@ const CONTENT = {
       ],
     },
     mech: {
-      kicker: '03 &nbsp;—&nbsp; HOW IT WORKS',
+      kicker: '02 &nbsp;—&nbsp; HOW IT WORKS',
       h2: 'Cards, conclusions about you<br>and the story',
       soon: 'soon',
       cards: {
@@ -107,7 +107,7 @@ const CONTENT = {
       ],
     },
     houses: {
-      kicker: '05 &nbsp;—&nbsp; SEVEN HEROES',
+      kicker: '03 &nbsp;—&nbsp; SEVEN HEROES',
       h2: 'Seven heroes — seven themes<br>to discover yourself in',
       lead: 'Each hero lives in their own house on the island and covers one theme: their cards are questions about it. Use the arrows to meet them all.',
       house: 'Theme',
@@ -119,7 +119,7 @@ const CONTENT = {
       view: 'View',
     },
     who: {
-      kicker: '06 &nbsp;—&nbsp; FOR WHOM',
+      kicker: '04 &nbsp;—&nbsp; FOR WHOM',
       h2: 'Who it is for',
       items: [
         'For those who want to understand themselves better but are not ready for therapy or long tests.',
@@ -165,7 +165,7 @@ const CONTENT = {
           list: ['3 карты в день, новая — через 8 часов', 'Карты от семи героев, у каждого своя тема', 'Любую карту можно пропустить'] },
         story: { tag: 'Эпизоды · как сериал', title: 'Сюжет',
           text: 'Маяк острова погас, и зажечь его можешь только ты. В эпизодах ты помогаешь героям, принимаешь решения — и узнаёшь, какой ты.',
-          list: ['Эпизод 1 «Кто я?» — бесплатно', 'Эпизод 2 «Духи чувств» — учишься понимать свои чувства', '7 эпизодов в первом сезоне'] },
+          list: ['Эпизод 1 «Кто я?» — знакомство с островом и героями', 'Эпизод 2 «Духи чувств» — учишься понимать свои чувства', '7 эпизодов в первом сезоне'] },
       },
       essenceTitle: 'Суть',
       essence: [
@@ -185,7 +185,7 @@ const CONTENT = {
       ],
     },
     mech: {
-      kicker: '03 &nbsp;—&nbsp; КАК УСТРОЕНО',
+      kicker: '02 &nbsp;—&nbsp; КАК УСТРОЕНО',
       h2: 'Карты, выводы о тебе<br>и сюжет',
       soon: 'скоро',
       cards: {
@@ -237,7 +237,7 @@ const CONTENT = {
       ],
     },
     houses: {
-      kicker: '05 &nbsp;—&nbsp; СЕМЬ ГЕРОЕВ',
+      kicker: '03 &nbsp;—&nbsp; СЕМЬ ГЕРОЕВ',
       h2: 'Семь героев — семь тем,<br>в которых ты узнаёшь себя',
       lead: 'Каждый герой живёт на острове в своём доме и отвечает за одну тему: его карты — вопросы о ней. Листай стрелками, чтобы познакомиться со всеми.',
       house: 'Тема',
@@ -249,7 +249,7 @@ const CONTENT = {
       view: 'Ракурс',
     },
     who: {
-      kicker: '06 &nbsp;—&nbsp; ДЛЯ КОГО',
+      kicker: '04 &nbsp;—&nbsp; ДЛЯ КОГО',
       h2: 'Для кого',
       items: [
         'Тем, кто хочет лучше понять себя, но не готов к терапии или длинным тестам.',
