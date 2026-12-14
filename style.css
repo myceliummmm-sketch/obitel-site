@@ -763,3 +763,14 @@ body { background: linear-gradient(180deg, #2f2329 0%, #3a2a2c 30%, #3f2e2a 55%,
   .dcard { flex-basis: 70%; }
 }
 html[lang="en"] .dcard q { quotes: "“" "”"; }
+/* галерея карт: не вылезает за колонку, тени не обрезаются прямоугольником, мягкое затухание по краю */
+.mcard > *, .mcard__body, .deck { min-width: 0; }
+.deck__row { padding: 26px 28px 34px; margin: 0 -28px; gap: 18px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 70px), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 28px, #000 calc(100% - 70px), transparent 100%); }
+.dcard { box-shadow: 0 0 18px color-mix(in srgb, var(--c) 30%, transparent), 0 14px 26px rgba(0, 0, 0, .4); }
+.dcard:hover { box-shadow: 0 0 26px color-mix(in srgb, var(--c) 55%, transparent), 0 18px 32px rgba(0, 0, 0, .45); }
+@media (max-width: 700px) {
+  .deck__row { margin: 6px -20px 0; padding: 22px 20px 30px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+}
