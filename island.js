@@ -8,7 +8,7 @@
   /* место каждого героя на картинке (px) и тексты */
   const SPOTS = [
     { id: 'oracle', x: 1650, y: 268, c: '#f6d38c', name: { en: 'Oracle', ru: 'Оракул' }, place: { en: 'The Lighthouse', ru: 'Маяк' },
-      t: { en: 'The guide of the game. He brought you to the island, gives you three cards every day and leads you through the story.', ru: 'Проводник игры. Это он привёз тебя на остров. Каждый день выдаёт тебе три карты и ведёт по сюжету.' } },
+      t: { en: 'There you are. I’m the Oracle — I brought you to this island. Every day I’ll draw you three cards and guide you through the story. Shall we begin?', ru: 'Вот и ты. Я Оракул — это я привёз тебя на остров. Каждый день буду вытягивать тебе три карты и вести по сюжету. Начнём?' } },
     { id: 'virgilia', x: 1490, y: 520, c: '#8a6ad8', name: { en: 'Virgilia', ru: 'Вергилия' }, place: { en: 'The Archive', ru: 'Архив у маяка' },
       t: { en: 'Keeps the memory of the island. Writes down everything that happens here — in a hundred years someone will read it.', ru: 'Хранит память острова. Записывает всё, что здесь происходит, — через сто лет это прочтут.' } },
     { id: 'zen', x: 400, y: 470, c: '#eeb0bc', name: { en: 'Zen', ru: 'Зен' }, place: { en: 'The Garden', ru: 'Сад' },
@@ -102,8 +102,8 @@
     card.style.setProperty('--c', s.c);
     const h = heroOf(s.id);
     const word = h ? `${tr(UI.house)}: ${tr(h.word).toLowerCase()}` : tr({ en: 'guide', ru: 'проводник' });
-    const about = h ? tr(h.about) : tr(s.t);
-    const q = h ? tr(h.theme) : '';
+    const about = h ? tr(h.say) : tr(s.t);
+    const q = '';
     card.innerHTML = `<p class="island__place">${tr(s.place)} <i>·</i> ${word}</p><h3>${tr(s.name)}</h3>
       <p>${about}</p>${q ? `<p class="island__q">${q}</p>` : ''}
       <div class="island__acts">${h ? `<button class="island__meet">${tr(UI.meet)}</button>` : `<a class="island__meet" target="_blank" rel="noopener" href="${(document.querySelector('.js-play') || {}).href || '#'}">${tr(UI.play)}</a>`}</div>`;
