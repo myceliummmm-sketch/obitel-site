@@ -473,3 +473,55 @@ main { position: relative; }
 .island__card h3, .stage__role, .island__place i, .island__q::before, .stage__q::before { color: color-mix(in srgb, var(--c) 62%, #f6ead6); }
 .island__meet { color: var(--on, #0d0d0d); }
 .island__dot span { color: var(--ink); }
+
+/* ════════ ПОДЛЁТ v2: кнопка назад + реплика-облачко как в комиксе ════════ */
+.island__close { position: absolute; z-index: 7; top: 112px; left: var(--pad); display: inline-flex; align-items: center; gap: 14px;
+  padding: 16px 28px 16px 20px; border-radius: 999px; background: rgba(20, 15, 28, .82); backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(246, 234, 214, .55); color: var(--ink); font: 600 15px var(--body); letter-spacing: .14em; text-transform: uppercase;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45); opacity: 0; transform: translateX(-12px); pointer-events: none; transition: opacity .4s .4s, transform .4s .4s, background .2s; }
+.island__close span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ink); color: var(--night); font-size: 20px; letter-spacing: 0; }
+.island__close:hover { background: rgba(40, 30, 52, .95); }
+.is-open .island__close { opacity: 1; transform: none; pointer-events: auto; }
+
+/* фигура чуть левее центра, облачко — справа у рта */
+.island__hero { left: 14vw; }
+.island__hero .island__bubble {
+  position: absolute; z-index: 3; left: 64%; top: 3%; bottom: auto; right: auto; width: min(400px, 34vw); max-width: none;
+  padding: 22px 26px 22px; border-radius: 28px; background: #f6ead6; color: #1b1826; border: 3px solid #1b1826;
+  box-shadow: 6px 8px 0 rgba(10, 6, 20, .55), 0 0 0 5px color-mix(in srgb, var(--c) 55%, transparent);
+  backdrop-filter: none; opacity: 0; transform: scale(.6) rotate(-4deg); transform-origin: 0 70%; pointer-events: none;
+  transition: opacity .3s 1.1s, transform .5s cubic-bezier(.3, 1.6, .5, 1) 1.1s; }
+.is-open .island__hero .island__bubble { opacity: 1; transform: none; pointer-events: auto; }
+/* хвостик к губам: обводка + заливка */
+.island__bubble::before, .island__bubble::after { content: ""; position: absolute; left: -30px; top: 62px; border-style: solid; }
+.island__bubble::before { border-width: 14px 34px 14px 0; border-color: transparent #1b1826 transparent transparent; left: -34px; top: 60px; transform: rotate(18deg); }
+.island__bubble::after { border-width: 10px 28px 10px 0; border-color: transparent #f6ead6 transparent transparent; left: -26px; top: 64px; transform: rotate(18deg); }
+.island__bubble .island__place { color: #6d6170 !important; letter-spacing: .22em; }
+.island__bubble .island__place i { color: #1b1826; }
+.island__bubble h3 { color: #1b1826 !important; font-size: 34px; margin: 4px 0 6px; }
+.island__bubble .island__q { color: #1b1826 !important; font-size: 21px !important; margin: 0 0 8px; }
+.island__bubble .island__q::before { color: #1b1826; }
+.island__bubble p { color: #3b3340 !important; font-size: 15px; }
+.island__bubble .island__acts { margin-top: 14px; }
+.island__bubble .island__meet { border: 2px solid #1b1826; }
+.island__hero--arch .island__bubble { left: 92%; top: 14%; }
+
+@media (max-width: 700px) {
+  .island__close { top: 84px; left: 16px; padding: 12px 20px 12px 14px; font-size: 13px; }
+  .island__close span { width: 32px; height: 32px; }
+  .island__hero, .island__hero--arch { left: 50%; right: auto; top: auto; bottom: 0; height: 40vh; transform: translate(-50%, 40px); }
+  .is-open .island__hero { transform: translate(-50%, 0); }
+  .island__hero--arch { height: 30vh; bottom: 24px; }
+  .island__hero .island__bubble, .island__hero--arch .island__bubble { left: 50%; top: auto; bottom: calc(100% + 18px); width: calc(100vw - 32px); margin-left: calc(-50vw + 16px);
+    transform-origin: 50% 100%; padding: 18px 20px; }
+  .island__bubble::before { left: 50%; top: 100%; transform: translateX(-50%); border-width: 30px 14px 0 14px; border-color: #1b1826 transparent transparent transparent; }
+  .island__bubble::after { left: 50%; top: 100%; transform: translateX(-50%); margin-top: -4px; border-width: 24px 10px 0 10px; border-color: #f6ead6 transparent transparent transparent; }
+  .island__bubble h3 { font-size: 28px; }
+}
+.island__hero .island__bubble { left: 71%; }
+@media (min-width: 701px) {
+  .island__bubble::before { border-width: 16px 48px 16px 0; left: -48px; top: 66px; transform: rotate(22deg); }
+  .island__bubble::after { border-width: 11px 40px 11px 0; left: -38px; top: 71px; transform: rotate(22deg); }
+}
+.is-open .island__dot span { opacity: 0 !important; }
+@media (max-width: 700px) { .island__hero .island__bubble { left: 50%; } }

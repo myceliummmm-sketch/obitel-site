@@ -46,9 +46,13 @@
   const canvas = root.querySelector('canvas');
   const card = root.querySelector('.island__card');
   const hint = root.querySelector('.island__hint');
-  const fig = document.createElement('div'); fig.className = 'island__hero'; fig.setAttribute('aria-hidden', 'true');
+  const fig = document.createElement('div'); fig.className = 'island__hero'; 
   const figImg = document.createElement('img'); figImg.alt = ''; fig.appendChild(figImg);
   card.parentNode.insertBefore(fig, card);
+  fig.appendChild(card);                       // реплика-облачко живёт рядом с головой героя
+  card.classList.add('island__bubble');
+  const back = document.createElement('button'); back.className = 'island__close';
+  wrap.appendChild(back);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---- состояние камеры: центр (в долях картинки), приближение, наклон ---- */
@@ -96,9 +100,9 @@
     const q = h ? tr(h.q) : tr(UI.oracleQ);
     card.innerHTML = `<p class="island__place">${tr(s.place)} <i>·</i> ${word}</p><h3>${tr(s.name)}</h3>
       <p class="island__q">${q}</p><p>${tr(s.t)}</p>
-      <div class="island__acts">${h ? `<button class="island__meet">${tr(UI.meet)}</button>` : `<a class="island__meet" target="_blank" rel="noopener" href="${(document.querySelector('.js-play') || {}).href || '#'}">${tr(UI.play)}</a>`}
-      <button class="island__back">${tr(UI.back)}</button></div>`;
-    card.querySelector('.island__back').onclick = close;
+      <div class="island__acts">${h ? `<button class="island__meet">${tr(UI.meet)}</button>` : `<a class="island__meet" target="_blank" rel="noopener" href="${(document.querySelector('.js-play') || {}).href || '#'}">${tr(UI.play)}</a>`}</div>`;
+    back.innerHTML = `<span>←</span> ${tr(UI.back).replace(/^←\s*/, '')}`;
+    back.onclick = close;
     const meet = card.querySelector('button.island__meet');
     if (meet) meet.onclick = () => { if (window.obitelShowHero) window.obitelShowHero(s.id); const st = document.getElementById('stage'); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
     fig.className = 'island__hero' + (s.id === 'oracle' ? ' island__hero--arch' : '');
