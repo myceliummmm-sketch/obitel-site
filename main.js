@@ -45,7 +45,7 @@ function heroes() {
 
   HEROES.forEach((h, i) => {
     const b = document.createElement('button');
-    b.innerHTML = `<img src="${src(h, 1)}" alt=""><span>${h.name}</span><small></small>`;
+    b.innerHTML = `<img src="${src(h, 1)}" alt=""><span>${t(h.name)}</span><small></small>`;
     b.onclick = () => show(i);
     $('roster').appendChild(b);
     for (let k = 2; k <= h.n; k++) new Image().src = src(h, k);
@@ -58,7 +58,7 @@ function heroes() {
       img.classList.add('swap');
       setTimeout(() => { img.src = src(h, view); img.classList.remove('swap'); }, 160);
     } else img.src = src(h, view);
-    img.alt = `${h.name} — ${views(h)[view - 1].toLowerCase()}`;
+    img.alt = `${t(h.name)} — ${views(h)[view - 1].toLowerCase()}`;
     [...$('h-views').children].forEach((b, i) => b.setAttribute('aria-selected', i + 1 === view));
   }
 
@@ -69,9 +69,10 @@ function heroes() {
     const pl = PLACE[h.slug] || [0.5, 0.5];
     $('h-place').style.backgroundPosition = `${pl[0] * 100}% ${pl[1] * 100}%`;
     $('h-no').textContent = String(cur + 1).padStart(2, '0');
-    $('h-name').textContent = h.name;
-    $('h-role').textContent = `${C().houses.house} · ${t(h.word)}`;
-    $('h-q').textContent = t(h.q);
+    $('h-name').textContent = t(h.name);
+    $('h-about').textContent = t(h.about);
+    $('h-role').textContent = `${C().houses.house}: ${t(h.word)}`;
+    $('h-q').textContent = t(h.theme);
     $('h-views').innerHTML = views(h)
       .map((v, k) => `<button role="tab" data-v="${k + 1}">${v}</button>`).join('');
     [...$('h-views').children].forEach((b) => (b.onclick = () => setView(+b.dataset.v)));

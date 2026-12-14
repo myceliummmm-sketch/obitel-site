@@ -8,7 +8,7 @@
   /* место каждого героя на картинке (px) и тексты */
   const SPOTS = [
     { id: 'oracle', x: 1650, y: 268, c: '#f6d38c', name: { en: 'Oracle', ru: 'Оракул' }, place: { en: 'The Lighthouse', ru: 'Маяк' },
-      t: { en: 'Brought you to the island. The lighthouse sees people by their deeds — and you will be the first it shows.', ru: 'Привёз тебя на остров. Маяк видит людей по поступкам — и первым покажет тебя.' } },
+      t: { en: 'The guide of the game. He brought you to the island, gives you three cards every day and leads you through the story.', ru: 'Проводник игры. Это он привёз тебя на остров. Каждый день выдаёт тебе три карты и ведёт по сюжету.' } },
     { id: 'virgilia', x: 1490, y: 520, c: '#8a6ad8', name: { en: 'Virgilia', ru: 'Вергилия' }, place: { en: 'The Archive', ru: 'Архив у маяка' },
       t: { en: 'Keeps the memory of the island. Writes down everything that happens here — in a hundred years someone will read it.', ru: 'Хранит память острова. Записывает всё, что здесь происходит, — через сто лет это прочтут.' } },
     { id: 'zen', x: 400, y: 470, c: '#eeb0bc', name: { en: 'Zen', ru: 'Зен' }, place: { en: 'The Garden', ru: 'Сад' },
@@ -26,11 +26,11 @@
   ];
   const UI = {
     back: { en: '← Back to the island', ru: '← Ко всему острову' },
-    hint: { en: 'Tap a light to fly to a hero', ru: 'Нажми на огонёк — и подлетишь к герою' },
-    hintMobile: { en: 'Swipe the island · tap a light', ru: 'Листай остров · жми на огонёк' },
-    meet: { en: 'Meet the hero →', ru: 'Познакомиться →' },
-    play: { en: 'Start with him →', ru: 'Начать с ним →' },
-    house: { en: 'House', ru: 'Дом' },
+    hint: { en: 'These are the seven heroes and the Oracle. Tap a light to meet one', ru: 'Здесь живут семь героев и Оракул. Нажми на огонёк, чтобы познакомиться' },
+    hintMobile: { en: 'Tap a light to meet a hero', ru: 'Нажми на огонёк — познакомься с героем' },
+    meet: { en: 'More about the hero →', ru: 'Подробнее о герое →' },
+    play: { en: 'Start playing →', ru: 'Начать игру →' },
+    house: { en: 'theme', ru: 'тема' },
     oracleQ: { en: 'Who are you?', ru: 'Кто ты?' },
   };
   /* фигура героя: вырезанные ростовые картинки из assets/heroes, у Оракула — портрет в арке */
@@ -101,10 +101,11 @@
     const s = SPOTS[i];
     card.style.setProperty('--c', s.c);
     const h = heroOf(s.id);
-    const word = h ? `${tr(UI.house)} · ${tr(h.word)}` : tr({ en: 'Guide', ru: 'Проводник' });
-    const q = h ? tr(h.q) : tr(UI.oracleQ);
+    const word = h ? `${tr(UI.house)}: ${tr(h.word).toLowerCase()}` : tr({ en: 'guide', ru: 'проводник' });
+    const about = h ? tr(h.about) : tr(s.t);
+    const q = h ? tr(h.theme) : '';
     card.innerHTML = `<p class="island__place">${tr(s.place)} <i>·</i> ${word}</p><h3>${tr(s.name)}</h3>
-      <p class="island__q">${q}</p><p>${tr(s.t)}</p>
+      <p>${about}</p>${q ? `<p class="island__q">${q}</p>` : ''}
       <div class="island__acts">${h ? `<button class="island__meet">${tr(UI.meet)}</button>` : `<a class="island__meet" target="_blank" rel="noopener" href="${(document.querySelector('.js-play') || {}).href || '#'}">${tr(UI.play)}</a>`}</div>`;
     back.innerHTML = `<span>←</span> ${tr(UI.back).replace(/^←\s*/, '')}`;
     back.onclick = close;

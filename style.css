@@ -661,3 +661,9 @@ main { position: relative; }
   html, body { overflow-x: clip; }
 }
 @media (max-width: 700px) { .parts, .coins, .who__grid { scroll-padding-left: 20px; } }
+.stage__about { margin-top: 14px; max-width: 30ch; font-size: 16px; line-height: 1.5; color: rgba(244, 236, 230, .82); }
+.stage__q { font-size: 20px; }
+@media (max-width: 700px) { .stage__about { font-size: 15px; } .stage__q { font-size: 18px; } }
+.island__q::before, .stage__q::before { content: none !important; }
+.island__bubble .island__q { font-size: 18px !important; margin: 2px 0 10px; }
+.stage__q { max-width: 30ch; margin-top: 12px; line-height: 1.3; }
