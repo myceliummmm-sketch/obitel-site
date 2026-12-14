@@ -213,7 +213,7 @@ function tilt() {
 
 /* ═══════════════ ПОЯВЛЕНИЕ ═══════════════ */
 function reveal() {
-  const els = document.querySelectorAll('.kicker, .h2, .lead, .stats, .essence, .steps, .mcard, .coins, .stage, .roster, .who__grid, .world__text, .deco-star');
+  const els = document.querySelectorAll('.kicker, .h2, .lead, .stats, .essence, .modes, .steps, .mcard, .coins, .stage, .roster, .who__grid, .world__text, .deco-star');
   els.forEach((el) => el.classList.add('reveal'));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) {
@@ -233,6 +233,15 @@ const ICONS = {
 };
 const RENDER = {
   stats: (c) => c.about.stats.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join(''),
+  modes: (c) => {
+    const m = c.about.modes, li = (a) => a.map((x) => `<li>${x}</li>`).join('');
+    const cards = [['.32', '.5', '-13deg', '#e8a84a'], ['.47', '.465', '0deg', '#9a7be0'], ['.62', '.5', '13deg', '#4fc4c0']]
+      .map(([x, y, r, g], i) => `<i class="oracle3__card" style="--x:${x};--y:${y};--r:${r};--g:${g};--d:${i * .45}s"></i>`).join('');
+    return `<article class="mode mode--cards"><div class="mode__art oracle3"><i class="oracle3__glow"></i><img class="oracle3__fig" src="assets/about/oracle-art.webp" alt="">${cards}</div>
+      <p class="mode__tag">${m.cards.tag}</p><h3 class="mode__title">${m.cards.title}</h3><p class="mode__text">${m.cards.text}</p><ul class="mode__list">${li(m.cards.list)}</ul></article>
+      <article class="mode mode--story"><div class="mode__art eps"><img class="eps__ep eps__ep--2" src="assets/about/ep2.webp" alt=""><img class="eps__ep eps__ep--1" src="assets/about/ep1.webp" alt=""></div>
+      <p class="mode__tag">${m.story.tag}</p><h3 class="mode__title">${m.story.title}</h3><p class="mode__text">${m.story.text}</p><ul class="mode__list">${li(m.story.list)}</ul></article>`;
+  },
   essence: (c) => c.about.essence.map((p) => `<p>${p}</p>`).join(''),
   steps: (c) => c.start.steps.map(([h, p], i) => `<li><span class="steps__n">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join(''),
   cardsText: (c) => c.mech.cards.text.map((p) => `<p>${p}</p>`).join(''),

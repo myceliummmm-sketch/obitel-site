@@ -22,13 +22,21 @@ const CONTENT = {
     about: {
       kicker: '01 &nbsp;—&nbsp; ABOUT',
       h2: 'A game where you discover yourself and find your people',
-      lead: 'Obitel is a game for your phone and browser. It takes place on an island where seven heroes live, together with the Oracle — the guide who brought you there. Every day the Oracle gives you three cards, each with a short story and a question about you. You answer, and the heroes turn your answers into conclusions about you that fill a personal&nbsp;book.',
+      lead: 'Obitel is a game for your phone and browser. It takes place on an island where seven heroes live, together with the Oracle — the guide who brought you there. The game has two modes: daily cards with questions about you, and the island’s big story in&nbsp;episodes.',
       stats: [
         ['3', 'question cards every day'],
         ['7', 'heroes, each with a theme'],
         ['7', 'story episodes in season one'],
         ['2–3', 'minutes per card'],
       ],
+      modes: {
+        cards: { tag: 'Every day · 2–3 minutes', title: 'Daily cards',
+          text: 'The Oracle draws you three cards. Each has a short story and a question about you. You answer — and a hero turns it into a conclusion that goes into a book about you.',
+          list: ['3 cards a day, a new one every 8 hours', 'Cards come from seven heroes, each with a theme', 'Any card can be skipped'] },
+        story: { tag: 'Episodes · like a series', title: 'The story',
+          text: 'The island’s lighthouse has gone dark, and only you can light it again. In episodes you help the heroes, make decisions — and find out who you are.',
+          list: ['Episode 1 “Who am I?” — free', 'Episode 2 “Spirits of feelings” — learning to read your feelings', '7 episodes in season one'] },
+      },
       essenceTitle: 'The point',
       essence: [
         'It is not a test and not therapy. You don’t fill in a questionnaire — you play: you pick an answer, a hero reacts to it, and in the story you decide what to do. Talking about yourself through play is easier and more&nbsp;honest.',
@@ -120,8 +128,8 @@ const CONTENT = {
       ],
     },
     final: {
-      h2: 'It is not a test.<br>It is a game that makes you want to talk.',
-      p: 'Only you see your answers. You share only what you choose to.',
+      h2: 'The island’s lighthouse has gone dark.<br>Only you can light it again.',
+      p: 'The Oracle is already waiting. Seven heroes need your help.',
       cta: 'Play in browser',
       stores: 'App Store and Google Play — soon',
     },
@@ -144,13 +152,21 @@ const CONTENT = {
     about: {
       kicker: '01 &nbsp;—&nbsp; ОБ ИГРЕ',
       h2: 'Игра, в которой ты узнаёшь себя и находишь своих людей',
-      lead: 'Обитель — игра для телефона и браузера. Действие идёт на острове, где живут семь героев и Оракул — проводник, который тебя туда привёз. Каждый день Оракул выдаёт тебе три карты: на каждой короткая история и вопрос о тебе. Ты отвечаешь, а герои делают из ответов выводы о тебе — они собираются в личную&nbsp;книгу.',
+      lead: 'Обитель — игра для телефона и браузера. Действие идёт на острове, где живут семь героев и Оракул — проводник, который тебя туда привёз. В игре два режима: карты дня с вопросами о тебе и большая история острова по&nbsp;эпизодам.',
       stats: [
         ['3', 'карты с вопросами каждый день'],
         ['7', 'героев, у каждого своя тема'],
         ['7', 'сюжетных эпизодов в первом сезоне'],
         ['2–3', 'минуты на одну карту'],
       ],
+      modes: {
+        cards: { tag: 'Каждый день · 2–3 минуты', title: 'Карты дня',
+          text: 'Оракул вытягивает тебе три карты. На каждой — короткая история и вопрос о тебе. Ты отвечаешь, а герой делает из ответа вывод, который вклеивается в книгу о тебе.',
+          list: ['3 карты в день, новая — через 8 часов', 'Карты от семи героев, у каждого своя тема', 'Любую карту можно пропустить'] },
+        story: { tag: 'Эпизоды · как сериал', title: 'Сюжет',
+          text: 'Маяк острова погас, и зажечь его можешь только ты. В эпизодах ты помогаешь героям, принимаешь решения — и узнаёшь, какой ты.',
+          list: ['Эпизод 1 «Кто я?» — бесплатно', 'Эпизод 2 «Духи чувств» — учишься понимать свои чувства', '7 эпизодов в первом сезоне'] },
+      },
       essenceTitle: 'Суть',
       essence: [
         'Это не тест и не психотерапия. Ты не заполняешь анкету, а играешь: выбираешь ответ, герой на него реагирует, а в сюжете ты сам решаешь, как поступить. Через игру говорить о себе проще и&nbsp;честнее.',
@@ -242,8 +258,8 @@ const CONTENT = {
       ],
     },
     final: {
-      h2: 'Это не тест.<br>Это игра, после которой хочется поговорить.',
-      p: 'Твои ответы видишь только ты. Поделиться можно только тем, что выберешь сам.',
+      h2: 'Маяк острова погас.<br>Зажечь его можешь только ты.',
+      p: 'Оракул уже ждёт. Семь героев ждут твоей помощи.',
       cta: 'Играть в браузере',
       stores: 'App Store и Google Play — скоро',
     },
