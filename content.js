@@ -134,7 +134,7 @@ const CONTENT = {
       h2: 'Who it is for',
       items: [
         'For those who want to understand themselves better but are not ready for therapy or long tests.',
-        'For those looking for their people: share a card or an episode result and invite a friend to play.',
+        'For those who love a good story: the island, seven heroes and the mystery of the lighthouse that went dark.',
         'For those starting their own thing who want to figure out what they want and how they act.',
       ],
     },
@@ -275,7 +275,7 @@ const CONTENT = {
       h2: 'Для кого',
       items: [
         'Тем, кто хочет лучше понять себя, но не готов к терапии или длинным тестам.',
-        'Тем, кто ищет своих людей: можно поделиться картой или результатом эпизода и позвать друга в игру.',
+        'Тем, кому интересна история Обители: остров, семь героев и тайна погасшего маяка.',
         'Тем, кто запускает своё дело и хочет разобраться, чего хочет и как действует.',
       ],
     },

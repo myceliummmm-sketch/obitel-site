@@ -374,7 +374,7 @@ const RENDER = {
       <p class="coin__what">${what}</p>
       <p>${rule}</p>
     </div>`).join(''),
-  who: (c) => c.who.items.map((p, i) => `<div class="who__item"><span>0${i + 1}</span><p>${p}</p></div>`).join(''),
+  who: (c) => c.who.items.map((p, i) => `<div class="who__item"><img class="who__obj" src="assets/who/${['self', 'story', 'craft'][i]}.webp" alt=""><span>0${i + 1}</span><p>${p}</p></div>`).join(''),
 };
 
 /* ═══════════════ ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА ═══════════════ */

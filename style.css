@@ -811,3 +811,15 @@ html[lang="en"] .dcard q { quotes: "“" "”"; }
   .ep__pad { width: 92px; height: 92px; }
   .epath__next { left: 0; text-align: center; }
 }
+
+/* ════════════ ДЛЯ КОГО: предметы-символы (зеркало · маяк · компас) ════════════ */
+.who__grid { align-items: stretch; }
+.who__item { display: flex; flex-direction: column; padding: 26px 26px 30px; border: 1px solid var(--line); border-top: 2px solid var(--peach); border-radius: 18px; background: var(--panel); overflow: visible; }
+.who__obj { display: block; height: 150px; width: auto; max-width: 70%; margin: -8px auto 18px; object-fit: contain;
+  filter: drop-shadow(0 0 18px rgba(242, 180, 108, .45)) drop-shadow(0 14px 18px rgba(0, 0, 0, .45)); animation: whoFloat 5s ease-in-out infinite; }
+.who__item:nth-child(2) .who__obj { animation-delay: -1.6s; }
+.who__item:nth-child(3) .who__obj { animation-delay: -3.2s; }
+.who__item:hover .who__obj { filter: drop-shadow(0 0 28px rgba(242, 180, 108, .75)) drop-shadow(0 14px 18px rgba(0, 0, 0, .45)); }
+@keyframes whoFloat { 50% { transform: translateY(-8px) rotate(1.5deg); } }
+@media (max-width: 700px) { .who__obj { height: 120px; } }
+@media (prefers-reduced-motion: reduce) { .who__obj { animation: none; } }
