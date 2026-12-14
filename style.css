@@ -573,3 +573,13 @@ main { position: relative; }
 /* при подлёте прячем все предметы, включая выбранный: его место занимает сам герой */
 .is-open .island__dot { opacity: 0 !important; pointer-events: none; }
 .is-open .island__dot i, .is-open .island__dot::after, .is-open .island__obj { animation: none; }
+
+/* ════════ ПОДЛЁТ v3: ростовые арты из апки, герой справа, облачко слева у рта ════════ */
+@media (min-width: 701px) {
+  .island__hero, .island__hero--arch { left: 44vw; }
+  .island__hero .island__bubble, .island__hero--arch .island__bubble { left: 0; top: 0; right: auto; transform-origin: 100% 25%; }
+  .island__bubble::before { left: auto; right: -46px; top: 66px; transform: none; border-width: 16px 0 16px 46px; border-color: transparent transparent transparent #1b1826; }
+  .island__bubble::after { left: auto; right: -37px; top: 71px; transform: none; border-width: 11px 0 11px 38px; border-color: transparent transparent transparent #f6ead6; }
+}
+.island__hero:not(.island__hero--arch) { aspect-ratio: auto; width: auto; }
+.island__hero:not(.island__hero--arch) img { max-width: none; }
