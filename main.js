@@ -316,7 +316,7 @@ function tilt() {
 
 /* ═══════════════ ПОЯВЛЕНИЕ ═══════════════ */
 function reveal() {
-  const els = document.querySelectorAll('.kicker, .h2, .lead, .stats, .essence, .modes, .steps, .mcard, .deck, .epath, .coins, .stage, .roster, .who__grid, .world__text, .deco-star');
+  const els = document.querySelectorAll('.kicker, .h2, .lead, .stats, .essence, .modes, .steps, .mcard, .deck, .epath, .ins2, .coins, .stage, .roster, .who__grid, .world__text, .deco-star');
   els.forEach((el) => el.classList.add('reveal'));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) {
@@ -356,6 +356,13 @@ const RENDER = {
   },
   parts: (c) => c.mech.cards.parts.map(([h, p], i) => `<div class="part"><span>0${i + 1}</span><h4>${h}</h4><p>${p}</p></div>`).join(''),
   insights: (c) => c.mech.insights.list.map((li) => `<li>${li}</li>`).join(''),
+  inserts: (c) => {
+    const I = c.mech.insights;
+    return `<div class="ibook"><i class="ibook__spine"></i><i class="ibook__pages"></i><i class="ibook__frame"></i>
+      <img src="assets/logo/obitel-mark.svg" alt=""><b>${I.book}</b><small>${I.bookCount}</small></div>` +
+      I.inserts.map(([n, , head, cap], i) => `<figure class="insert insert--${i}"><i class="insert__tape"></i>
+        <div class="insert__photo"><img src="assets/cards/card-${n}.webp" alt=""></div><p>${head}</p><figcaption>${cap}</figcaption></figure>`).join('');
+  },
   epath: (c) => {
     const P = c.mech.story.path, GLOW = ['#f4b48a', '#8a6ad8', '#3fa04e', '#9cc4f0', '#eeb0bc', '#d8402e', '#1f9a9a'];
     const icon = (i) => (i === 0 ? '<img class="ep__icon ep__icon--key" src="assets/path/ktoya-key.webp" alt="">' : i === 1 ? '<img class="ep__icon" src="assets/path/act2-flacon.webp" alt="">' : '');

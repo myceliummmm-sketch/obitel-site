@@ -823,3 +823,58 @@ html[lang="en"] .dcard q { quotes: "“" "”"; }
 @keyframes whoFloat { 50% { transform: translateY(-8px) rotate(1.5deg); } }
 @media (max-width: 700px) { .who__obj { height: 120px; } }
 @media (prefers-reduced-motion: reduce) { .who__obj { animation: none; } }
+
+/* ════════════ ИНСАЙТЫ: книга инсайтов + вклейки, как в апке ════════════ */
+.ins2 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 30px; }
+.ins2 .dots { margin: 0; }
+.ins2__scene { position: relative; height: 380px; }
+.ibook { position: absolute; left: 0; top: 40px; width: 200px; height: 268px; border-radius: 4px 10px 10px 4px; background: linear-gradient(135deg, #5a331d, #3e2213);
+  transform: rotate(-4deg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding-left: 20px;
+  box-shadow: 0 0 34px rgba(232, 168, 74, .35), 0 16px 34px rgba(0, 0, 0, .55); }
+.ibook__spine { position: absolute; left: 0; top: 0; bottom: 0; width: 20px; border-radius: 4px 0 0 4px; background: #32190d; box-shadow: inset -3px 0 6px rgba(0, 0, 0, .45); }
+.ibook__pages { position: absolute; right: -5px; top: 8px; bottom: 8px; width: 6px; border-radius: 0 3px 3px 0; background: #efe2c8; }
+.ibook__frame { position: absolute; left: 32px; right: 12px; top: 12px; bottom: 12px; border: 1.5px solid rgba(201, 168, 106, .85); border-radius: 6px; box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(201, 168, 106, .4); }
+.ibook img { width: 74px; height: 74px; opacity: .9; }
+.ibook b { font: 600 24px/1.1 var(--head); color: #e9d3a3; text-align: center; }
+.ibook small { font: 700 9px var(--body); letter-spacing: .18em; text-transform: uppercase; color: rgba(233, 211, 163, .75); }
+.insert { position: absolute; width: 188px; margin: 0; padding: 9px 9px 12px; border-radius: 3px; background: #f6ecd8; color: #2c241b;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .45); transition: transform .5s cubic-bezier(.2, .7, .2, 1); animation: insFloat 6s ease-in-out infinite; }
+.insert--0 { left: 150px; top: 10px; --r: -7deg; z-index: 3; }
+.insert--1 { left: 268px; top: 56px; --r: 4deg; z-index: 2; animation-delay: -2s; }
+.insert--2 { left: 380px; top: 20px; --r: 9deg; z-index: 1; animation-delay: -4s; }
+.insert { transform: rotate(var(--r)); }
+.ins2__scene:hover .insert--0 { transform: rotate(-10deg) translate(-20px, -6px); }
+.ins2__scene:hover .insert--2 { transform: rotate(12deg) translate(24px, -4px); }
+@keyframes insFloat { 50% { translate: 0 -6px; } }
+.insert__tape { position: absolute; top: -9px; left: calc(50% - 32px); width: 64px; height: 18px; background: rgba(232, 214, 170, .75); transform: rotate(-5deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+.insert__photo { height: 110px; overflow: hidden; border-radius: 2px; background: #3a2b2c; }
+.insert__photo img { width: 100%; margin-top: -8%; display: block; }
+.insert p { margin-top: 9px; font: italic 500 16px/1.2 var(--head); text-align: center; color: #2c241b; }
+.insert p em { color: #a04a26; }
+.insert figcaption { margin-top: 7px; font: 700 8px var(--body); letter-spacing: .14em; text-transform: uppercase; text-align: center; color: #7a5a3e; }
+@media (max-width: 1100px) {
+  .ins2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .ins2__scene { height: 330px; transform: scale(.62); transform-origin: left top; width: 161%; margin-bottom: -125px; }
+}
+@media (prefers-reduced-motion: reduce) { .insert { animation: none; } }
+.ins2 { grid-template-columns: 1fr; gap: 18px; }
+.ins2__scene { height: 340px; }
+.insert--0 { left: 225px; top: 14px; }
+.insert--1 { left: 445px; top: 46px; }
+.insert--2 { left: 665px; top: 18px; }
+.ins2 .dots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+@media (max-width: 1100px) { .ins2 .dots { grid-template-columns: 1fr; gap: 10px; } }
+@media (max-width: 900px) {
+  .ins2__scene { height: 340px; transform: scale(.55); transform-origin: left top; width: 182%; margin-bottom: -150px; }
+}
+@media (max-width: 900px) {
+  .ins2 { overflow: hidden; }
+  .ins2__scene { width: calc(100% / .55); }
+}
+@media (max-width: 700px) {
+  .ins2__scene { transform: scale(.56); width: calc(100% / .56); height: 340px; margin-bottom: -150px; }
+  .insert--0 { left: 165px; } .insert--1 { left: 300px; } .insert--2 { left: 435px; }
+}
+@media (max-width: 380px) { .ins2__scene { transform: scale(.5); width: calc(100% / .5); margin-bottom: -170px; } }
