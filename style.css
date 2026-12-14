@@ -525,3 +525,37 @@ main { position: relative; }
 }
 .is-open .island__dot span { opacity: 0 !important; }
 @media (max-width: 700px) { .island__hero .island__bubble { left: 50%; } }
+
+/* ════════ ПРЕДМЕТЫ ГЕРОЕВ вместо точек ════════ */
+.island__dot { --g: color-mix(in srgb, var(--c) 70%, #fff4dc); width: 76px; height: 76px; margin: -38px 0 0 -38px; }
+.island__dot i { position: absolute; inset: 6px; width: auto; height: auto; border-radius: 50%; box-shadow: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--g) 70%, transparent) 0%, color-mix(in srgb, var(--g) 25%, transparent) 45%, transparent 70%);
+  animation: objGlow 2.6s ease-in-out infinite var(--d, 0s); }
+.island__obj { position: relative; width: 62px; height: 62px; object-fit: contain; pointer-events: none;
+  filter: drop-shadow(0 0 6px var(--g)) drop-shadow(0 0 14px color-mix(in srgb, var(--g) 60%, transparent)) drop-shadow(0 6px 6px rgba(10, 6, 20, .55));
+  animation: objFloat 3.4s ease-in-out infinite var(--d, 0s); transition: transform .25s; }
+.island__dot:hover .island__obj { transform: scale(1.18) rotate(-6deg); }
+.island__dot:hover i { animation-play-state: paused; transform: scale(1.3); }
+.island__dot span { top: 70px; }
+@keyframes objGlow { 50% { transform: scale(1.35); opacity: .55; } }
+@keyframes objFloat { 50% { translate: 0 -6px; } }
+@media (max-width: 700px) {
+  .island__dot { width: 60px; height: 60px; margin: -30px 0 0 -30px; }
+  .island__obj { width: 48px; height: 48px; }
+  .island__dot span { top: 56px; }
+}
+.island__dot { z-index: 5; width: 90px; height: 90px; margin: -45px 0 0 -45px; }
+.island__obj { width: 76px; height: 76px; }
+.island__dot span { top: 84px; }
+@media (min-width: 701px) {
+  .island__hint { position: absolute; left: calc(-50vw + var(--pad)); bottom: -58px; }
+}
+@media (max-width: 700px) {
+  .island__dot { width: 66px; height: 66px; margin: -33px 0 0 -33px; }
+  .island__obj { width: 56px; height: 56px; }
+  .island__dot span { top: 62px; }
+}
+.scene > .island__hint { position: absolute; z-index: 4; left: var(--pad); bottom: 34px; transition: opacity .5s; }
+.scene.is-open > .island__hint { opacity: 0; }
+@media (max-width: 700px) { .scene > .island__hint { left: 50%; transform: translateX(-50%); bottom: 156px; } }
+@media (max-width: 700px) { .scene > .island__hint { bottom: auto; top: calc(13vh + 150px); } }

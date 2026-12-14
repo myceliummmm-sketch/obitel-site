@@ -13,7 +13,7 @@
       t: { en: 'Keeps the memory of the island. Writes down everything that happens here — in a hundred years someone will read it.', ru: 'Хранит память острова. Записывает всё, что здесь происходит, — через сто лет это прочтут.' } },
     { id: 'zen', x: 400, y: 470, c: '#eeb0bc', name: { en: 'Zen', ru: 'Зен' }, place: { en: 'The Garden', ru: 'Сад' },
       t: { en: 'Here nobody is ever late. She used to fire people — here she brings them back together.', ru: 'Здесь никто никуда не опаздывает. Раньше увольняла людей, а здесь сводит их обратно.' } },
-    { id: 'ever', x: 860, y: 245, c: '#1f6a3a', name: { en: 'Ever Green', ru: 'Эвер' }, place: { en: 'The Rooftop', ru: 'Крыша' },
+    { id: 'ever', x: 690, y: 470, c: '#1f6a3a', name: { en: 'Ever Green', ru: 'Эвер' }, place: { en: 'The Rooftop', ru: 'Крыша' },
       t: { en: 'Dreams up what the island will become. A wall of sixty-four ideas — and counting.', ru: 'Придумывает, каким станет остров. Стена из шестидесяти четырёх идей — и это не предел.' } },
     { id: 'prisma', x: 480, y: 770, c: '#9cc4f0', name: { en: 'Prisma', ru: 'Призма' }, place: { en: 'The Shipyard', ru: 'Верфь' },
       t: { en: 'Plans and gathers people so ideas do not die in notes. The island is building its first ship.', ru: 'Планирует и собирает людей, чтобы идеи не умирали в заметках. Остров строит первый корабль.' } },
@@ -82,7 +82,8 @@
     const b = document.createElement('button');
     b.className = 'island__dot';
     b.style.setProperty('--c', s.c);
-    b.innerHTML = '<i></i><span></span>';
+    b.innerHTML = `<i></i><img class="island__obj" src="assets/island/objects/${s.id}.webp" alt="" draggable="false"><span></span>`;
+    b.style.setProperty('--d', (i * 0.37).toFixed(2) + 's');
     b.onclick = (e) => { e.stopPropagation(); open(i); };
     wrap.appendChild(b);
     return b;
