@@ -35,10 +35,11 @@
   };
   /* фигура героя: вырезанные ростовые картинки из assets/heroes, у Оракула — портрет в арке */
   const heroOf = (id) => (typeof HEROES !== 'undefined' ? HEROES.find((h) => h.slug === id) : null);
-  const figSrc = (id) => (id === 'oracle' ? 'assets/heroes/oracle-portrait.webp' : `assets/heroes/${id}-full.webp`);
+  const FIG = { oracle: 'oracle-full', phoenix: 'phoenix-front' };
+  const figSrc = (id) => `assets/heroes/${FIG[id] || id + '-full'}.webp`;
   /* где у героя рот на картинке (доли ширины и высоты) — к нему тянется хвостик облачка */
-  const MOUTH = { oracle: [0.47, 0.28], zen: [0.5, 0.16], ever: [0.5, 0.155], prisma: [0.24, 0.15], techpriest: [0.53, 0.19],
-    virgilia: [0.4, 0.17], phoenix: [0.53, 0.235], toxic: [0.68, 0.14] };
+  const MOUTH = { oracle: [0.45, 0.22], zen: [0.5, 0.16], ever: [0.5, 0.155], prisma: [0.24, 0.15], techpriest: [0.53, 0.19],
+    virgilia: [0.4, 0.17], phoenix: [0.54, 0.235, 92], toxic: [0.68, 0.14] };
   SPOTS.forEach((s) => { new Image().src = figSrc(s.id); });
   const L = () => (document.documentElement.lang === 'ru' ? 'ru' : 'en');
   const tr = (o) => o[L()] || o.en;
@@ -109,7 +110,7 @@
     back.onclick = close;
     const meet = card.querySelector('button.island__meet');
     if (meet) meet.onclick = () => { if (window.obitelShowHero) window.obitelShowHero(s.id); const st = document.getElementById('stage'); if (st) st.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-    fig.className = 'island__hero' + (s.id === 'oracle' ? ' island__hero--arch' : '');
+    fig.className = 'island__hero';
     fig.style.setProperty('--c', s.c);
     card.style.setProperty('--on', s.id === 'ever' ? '#f6ead6' : s.id === 'phoenix' ? '#000' : '#0d0d0d');
     figImg.onload = placeBubble;
@@ -120,9 +121,9 @@
   function placeBubble() {
     if (active < 0) return;
     if (wrap.clientWidth <= 700) { card.style.left = card.style.top = ''; return; }
-    const [mx, my] = MOUTH[SPOTS[active].id] || [0.5, 0.15];
+    const [mx, my, gap = 52] = MOUTH[SPOTS[active].id] || [0.5, 0.15];
     const x = figImg.offsetLeft + figImg.offsetWidth * mx, y = figImg.offsetTop + figImg.offsetHeight * my;
-    card.style.left = Math.round(x - 52 - card.offsetWidth) + 'px';
+    card.style.left = Math.round(x - gap - card.offsetWidth) + 'px';
     card.style.top = Math.round(y - 82) + 'px';
   }
   addEventListener('resize', placeBubble);
