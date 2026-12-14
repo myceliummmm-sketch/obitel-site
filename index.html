@@ -20,6 +20,7 @@
     <nav class="nav">
       <div class="nav__side">
         <a href="#about" data-i18n="nav.about"></a>
+        <a href="#island" data-i18n="nav.island"></a>
         <a href="#houses" data-i18n="nav.houses"></a>
       </div>
       <a class="nav__logo" href="#top" aria-label="Obitel">
@@ -53,6 +54,18 @@
   </section>
 
   <main>
+    <!-- ── THE ISLAND (3D) ── -->
+    <section class="sec island" id="island">
+      <p class="kicker" data-i18n="island.kicker"></p>
+      <h2 class="h2" data-i18n="island.h2"></h2>
+      <p class="lead" data-i18n="island.lead"></p>
+      <div class="island__stage">
+        <canvas aria-hidden="true"></canvas>
+        <p class="island__hint"></p>
+        <div class="island__card" aria-live="polite"></div>
+      </div>
+    </section>
+
     <!-- ── 01 ABOUT ── -->
     <section class="sec about" id="about">
       <p class="kicker" data-i18n="about.kicker"></p>
@@ -192,5 +205,6 @@
 
   <script src="content.js"></script>
   <script src="main.js"></script>
+  <script src="island.js"></script>
 </body>
 </html>

@@ -12,7 +12,12 @@ const CONTENT = {
       title: 'Obitel — a game where you discover yourself and find your people',
       desc: 'Obitel is a card journey game on your phone. Draw cards, answer through real-life objects, and seven guides turn your answers into insights for a book about you.',
     },
-    nav: { about: 'About', houses: 'Houses', play: 'Play' },
+    nav: { about: 'About', island: 'Island', houses: 'Houses', play: 'Play' },
+    island: {
+      kicker: 'THE ISLAND',
+      h2: 'Eight heroes.<br>One island.',
+      lead: 'Every hero of Obitel lives in their own corner of the island — a garden, a rooftop, a shipyard, a workshop. Fly in and meet them.',
+    },
     hero: {
       title: 'OBITEL',
       sub: 'DRAW A CARD · ANSWER THROUGH AN OBJECT · DISCOVER YOURSELF',
@@ -134,7 +139,12 @@ const CONTENT = {
       title: 'Обитель — игра, в которой ты узнаёшь себя и находишь своих людей',
       desc: 'Обитель — карточная игра-путешествие на телефоне. Тянешь карты, отвечаешь через живые предметы, а семь героев-проводников собирают из ответов инсайты — вклейки в книгу о тебе.',
     },
-    nav: { about: 'Об игре', houses: 'Дома', play: 'Играть' },
+    nav: { about: 'Об игре', island: 'Остров', houses: 'Дома', play: 'Играть' },
+    island: {
+      kicker: 'ОСТРОВ',
+      h2: 'Восемь героев.<br>Один остров.',
+      lead: 'У каждого героя Обители свой уголок острова — сад, крыша, верфь, мастерская. Подлети поближе и познакомься.',
+    },
     hero: {
       title: 'ОБИТЕЛЬ',
       sub: 'ТЯНИ КАРТУ · ОТВЕЧАЙ ЧЕРЕЗ ВЕЩЬ · УЗНАВАЙ СЕБЯ',

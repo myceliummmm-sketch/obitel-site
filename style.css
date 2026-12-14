@@ -359,3 +359,38 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .steps::before { transform: none; }
   .deco-star path { stroke-dashoffset: 0; }
 }
+
+/* ════════ ОСТРОВ В 3D (island.js) ════════ */
+.island .h2 { max-width: 900px; }
+.island__stage { position: relative; margin: 44px calc(var(--pad) * -1) 0; height: min(82vh, 56.25vw); min-height: 420px; overflow: hidden;
+  background: #241a33 center / cover no-repeat; touch-action: pan-y; }
+.island__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s; }
+.island.is-ready .island__stage canvas { opacity: 1; }
+.island__stage::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 40px 60px -30px var(--night), inset 0 -40px 60px -30px var(--night); }
+.island__dot { position: absolute; left: 0; top: 0; z-index: 2; margin: -22px 0 0 -22px; width: 44px; height: 44px; display: grid; place-items: center;
+  transition: opacity .3s; will-change: transform; }
+.island__dot i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent), 0 0 22px 6px var(--c);
+  animation: idot 2.4s ease-in-out infinite; }
+.island__dot span { position: absolute; top: 40px; white-space: nowrap; font: 500 12px var(--head); letter-spacing: .18em; text-transform: uppercase;
+  color: var(--ink); text-shadow: 0 1px 6px rgba(0,0,0,.9); opacity: 0; transform: translateY(-4px); transition: .25s; pointer-events: none; }
+.island__dot:hover span, .island__dot:focus-visible span, .island__dot.is-on span { opacity: 1; transform: none; }
+.island__dot:hover i { animation-play-state: paused; transform: scale(1.3); }
+@keyframes idot { 50% { transform: scale(1.35); box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 18%, transparent), 0 0 30px 10px var(--c); } }
+.island.is-open .island__dot:not(.is-on) { opacity: 0 !important; pointer-events: none; }
+.island__hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 2; font: 400 12px var(--head); letter-spacing: .3em; text-transform: uppercase;
+  color: var(--soft); background: rgba(20,14,30,.55); padding: 8px 16px; border-radius: 20px; backdrop-filter: blur(6px); transition: opacity .4s; white-space: nowrap; }
+.island.is-open .island__hint { opacity: 0; }
+.island__card { position: absolute; z-index: 3; left: var(--pad); bottom: 36px; max-width: 380px; padding: 22px 24px; border-radius: 18px;
+  background: rgba(24,17,36,.82); backdrop-filter: blur(10px); border: 1px solid color-mix(in srgb, var(--c, #fff) 45%, transparent);
+  opacity: 0; transform: translateY(16px); pointer-events: none; transition: .5s .5s; }
+.island.is-open .island__card { opacity: 1; transform: none; pointer-events: auto; }
+.island__card h3 { font: 400 32px/1.1 var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--c); margin: 4px 0 10px; }
+.island__card p { color: var(--soft); font-size: 15px; }
+.island__place { font: 400 11px var(--head) !important; letter-spacing: .35em; text-transform: uppercase; color: var(--dim) !important; }
+.island__back { margin-top: 16px; font: 400 13px var(--head); letter-spacing: .2em; text-transform: uppercase; color: var(--peach); }
+@media (max-width: 700px) {
+  .island__stage { height: 72vh; }
+  .island__card { left: 16px; right: 16px; bottom: 16px; max-width: none; }
+  .island__dot span { font-size: 10px; }
+}
