@@ -65,6 +65,16 @@ const CONTENT = {
           'Every day the Oracle gives you three cards. Each has a small story and a question about you. Once you answer, a new card arrives in 8 hours. You can get one more by watching an ad.',
           'Every card comes from one of the heroes. Each hero has their own set of cards (a deck) on their theme, and their own colour. The first decks are “Cinema therapy” (questions through films), “Spiritual practices” and “Simple wisdom”.',
         ],
+        deckTitle: 'A few cards from the decks',
+        deck: [
+          ['03', 'zen', 'Zen', 'Touch', 'a book of fabric samples', 'Imagine your life right now by touch. What does it feel like?'],
+          ['12', 'ever', 'Ever', 'The Lab', 'a flask with a question', 'If you could research anything at all — what would it be?'],
+          ['15', 'prisma', 'Prisma', 'The Campfire', 'a box of matches', 'Evening, fire, a warm blanket. Who would you invite to your campfire?'],
+          ['27', 'techpriest', 'Tech Priest', 'Sight', 'a frame in the viewfinder', 'If you shot your life right now in one frame — what would be in it?'],
+          ['29', 'virgilia', 'Virgilia', 'Insight', 'a misted-up mirror', 'What did you realise recently that you can’t unsee anymore?'],
+          ['41', 'phoenix', 'Phoenix', 'I am legend', 'a clapperboard', 'Camera, action. Describe a scene from a film about future you.'],
+          ['13', 'toxic', 'Toxic', 'The Epitaph', 'what friends will write', 'What would you want your friends to write on your gravestone?'],
+        ],
         parts: [
           ['Story', 'A short story about a real-life situation and a question: what would you do?'],
           ['Play + fact', 'A mini game followed by a fun fact on the topic.'],
@@ -72,7 +82,7 @@ const CONTENT = {
           ['Truth or myth', 'Check whether what everyone keeps saying is actually true.'],
           ['Advice', 'A film, a practice or a thought the hero recommends to you.'],
         ],
-        note: 'One card takes two or three minutes. Any card can be skipped.',
+        note: 'Card types: story, mini game with a fact, guess who, truth or myth, advice. One card takes two or three minutes, any card can be skipped.',
       },
       insights: {
         label: 'Part 2',
@@ -195,6 +205,16 @@ const CONTENT = {
           'Каждый день Оракул выдаёт тебе три карты. На каждой — маленькая история и вопрос о тебе. Когда ответишь, новая карта придёт через 8 часов. Ещё одну можно получить за просмотр рекламы.',
           'Каждая карта — от одного из героев. У каждого героя свой набор карт (колода) на свою тему и свой цвет. Первые колоды: «Кинотерапия» (вопросы через фильмы), «Духовные практики» и «Простая мудрость».',
         ],
+        deckTitle: 'Несколько карт из колод',
+        deck: [
+          ['03', 'zen', 'Зен', 'Осязание', 'книга образцов ткани', 'Представь свою жизнь сейчас на ощупь. Какое это ощущение?'],
+          ['12', 'ever', 'Эвер', 'Лаба', 'колба с вопросом', 'Если бы можно было исследовать что угодно — что бы ты выбрал?'],
+          ['15', 'prisma', 'Призма', 'Костёр', 'спичечный коробок', 'Вечер, огонь, тёплый плед. Кого ты позовёшь к своему костру?'],
+          ['27', 'techpriest', 'Техножрец', 'Зрение', 'кадр в видоискателе', 'Если снять твою жизнь сейчас одним кадром — что в нём будет?'],
+          ['29', 'virgilia', 'Вергилия', 'Инсайт', 'запотевшее зеркало', 'Что ты недавно понял — и теперь уже не можешь развидеть?'],
+          ['41', 'phoenix', 'Феникс', 'Я легенда', 'хлопушка', 'Камера, мотор. Опиши сцену из фильма о тебе в будущем.'],
+          ['13', 'toxic', 'Токсик', 'Надгробие', 'что напишут друзья', 'Что бы ты хотел прочитать на своём надгробии — от друзей?'],
+        ],
         parts: [
           ['История', 'Короткая история о жизненной ситуации и вопрос: а как поступил бы ты?'],
           ['Игра + факт', 'Мини-игра, а после неё — интересный факт по теме.'],
@@ -202,7 +222,7 @@ const CONTENT = {
           ['Правда или миф', 'Проверяешь, правда ли то, что все повторяют.'],
           ['Совет', 'Фильм, практика или мысль, которую герой советует именно тебе.'],
         ],
-        note: 'Одна карта — две-три минуты. Любую можно пропустить.',
+        note: 'Виды карт: история, мини-игра с фактом, угадай кто, правда или миф, совет. Одна карта — две-три минуты, любую можно пропустить.',
       },
       insights: {
         label: 'Часть 2',

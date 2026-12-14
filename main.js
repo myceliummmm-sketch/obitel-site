@@ -213,7 +213,7 @@ function tilt() {
 
 /* ═══════════════ ПОЯВЛЕНИЕ ═══════════════ */
 function reveal() {
-  const els = document.querySelectorAll('.kicker, .h2, .lead, .stats, .essence, .modes, .steps, .mcard, .coins, .stage, .roster, .who__grid, .world__text, .deco-star');
+  const els = document.querySelectorAll('.kicker, .h2, .lead, .stats, .essence, .modes, .steps, .mcard, .deck, .coins, .stage, .roster, .who__grid, .world__text, .deco-star');
   els.forEach((el) => el.classList.add('reveal'));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) {
@@ -245,6 +245,12 @@ const RENDER = {
   essence: (c) => c.about.essence.map((p) => `<p>${p}</p>`).join(''),
   steps: (c) => c.start.steps.map(([h, p], i) => `<li><span class="steps__n">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join(''),
   cardsText: (c) => c.mech.cards.text.map((p) => `<p>${p}</p>`).join(''),
+  deck: (c) => {
+    const col = Object.fromEntries(HEROES.map((h) => [h.slug, h.c]));
+    return `<p class="deck__title">${c.mech.cards.deckTitle} <i>→</i></p><div class="deck__row">` + c.mech.cards.deck.map(([n, slug, hero, title, obj, q]) => `
+      <figure class="dcard" style="--c:${col[slug]}"><img src="assets/cards/card-${n}.webp" alt="" loading="lazy">
+        <figcaption><span class="dcard__hero">${hero} · ${title}</span><q>${q}</q><small>${obj}</small></figcaption></figure>`).join('') + '</div>';
+  },
   parts: (c) => c.mech.cards.parts.map(([h, p], i) => `<div class="part"><span>0${i + 1}</span><h4>${h}</h4><p>${p}</p></div>`).join(''),
   insights: (c) => c.mech.insights.list.map((li) => `<li>${li}</li>`).join(''),
   storyList: (c) => c.mech.story.list.map((li) => `<li>${li}</li>`).join(''),
