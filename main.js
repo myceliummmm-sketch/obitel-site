@@ -411,7 +411,7 @@ const RENDER = {
   insights: (c) => c.mech.insights.list.map((li) => `<li>${li}</li>`).join(''),
   inserts: (c) => {
     const I = c.mech.insights;
-    return `<div class="ibook"><i class="ibook__glow"></i><img class="ibook__art" src="assets/about/insight-book.webp" alt=""><b class="ibook__ready">${I.ready}</b></div>` +
+    return `<div class="ibook"><i class="ibook__glow"></i><img class="ibook__art" src="assets/about/insight-book.webp" alt=""><b class="ibook__title">${I.book}</b><b class="ibook__ready">${I.ready}</b></div>` +
       I.inserts.map(([n, , head, cap, r], i) => `<figure class="insert insert--${i}" style="--rc:${RAR_C[r]}"><i class="insert__tape"></i>
         <div class="insert__photo"><img src="assets/cards/card-${n}.webp" alt=""></div><p>${head}</p><figcaption>${cap}</figcaption></figure>`).join('');
   },

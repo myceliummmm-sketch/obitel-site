@@ -941,3 +941,8 @@ html[lang="en"] .dcard q { quotes: "“" "”"; }
 @media (prefers-reduced-motion: reduce) { .ibook .ibook__art { animation: none; } }
 @media (max-width: 900px) { .ibook { left: 22px; } }
 .ibook { z-index: 0; }
+/* надпись на обложке: золотое тиснение, повёрнута по наклону книги */
+.ibook .ibook__title { position: absolute; z-index: 2; left: 55%; top: 43%; width: 62%; transform: translate(-50%, -50%) rotate(-8.5deg) skewY(1deg);
+  font: 600 25px/1.05 var(--head); text-align: center; letter-spacing: .02em; color: #e8c886;
+  background: linear-gradient(180deg, #f6dfa6, #c9984e); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .55)) drop-shadow(0 0 6px rgba(246, 210, 140, .35)); pointer-events: none; }

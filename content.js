@@ -93,7 +93,7 @@ const CONTENT = {
           'Every insight is a page you paste in: a frame from the card, the main line and a breakdown of your answers.',
           'The pages line up into a ribbon and fill your Book of insights. The more you answer, the sharper the portrait.',
         ],
-        ready: 'Insight ready', roulTitle: 'Rarity roulette',
+        book: 'Book<br>of insights', ready: 'Insight ready', roulTitle: 'Rarity roulette',
         rar: [['Common', 40], ['Uncommon', 30], ['Rare', 20], ['Mythic', 7], ['Legendary', 3]],
         inserts: [
           ['03', 'zen', 'You know which day is <em>yours</em>, and you are already walking to it.', 'Rare · Zen · insight 1', 2],
@@ -241,7 +241,7 @@ const CONTENT = {
           'Каждый инсайт — вклейка: кадр с карты, главная фраза и разбор твоих ответов.',
           'Вклейки складываются в ленту и в «Книгу инсайтов». Чем больше отвечаешь, тем точнее портрет.',
         ],
-        ready: 'Инсайт готов', roulTitle: 'Рулетка редкости',
+        book: 'Книга<br>инсайтов', ready: 'Инсайт готов', roulTitle: 'Рулетка редкости',
         rar: [['Обычный', 40], ['Необычный', 30], ['Редкий', 20], ['Мифический', 7], ['Легендарный', 3]],
         inserts: [
           ['03', 'zen', 'Ты знаешь, какой день — <em>твой</em>, и уже идёшь к нему.', 'Редкий · Зен · инсайт 1', 2],
