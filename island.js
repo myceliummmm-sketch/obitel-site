@@ -155,6 +155,15 @@
     return depthData.d[(y * depthData.w + x) * 4] / 255;
   }
   const STRENGTH = 0.022;
+  /* мобилка: огонёк не садится на кнопку «Играть» — поднимаем его над ней */
+  let cta = null;
+  const measureCta = () => {
+    const a = wrap.closest('section, header, .scene')?.querySelector('a.btn, .btn');
+    if (!a || wrap.clientWidth >= 700) { cta = null; return; }
+    const r = a.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+    cta = { top: r.top - w.top, l: r.left - w.left - 40, r: r.right - w.left + 40 };
+  };
+  addEventListener('resize', measureCta); setTimeout(measureCta, 300); if (document.fonts) document.fonts.ready.then(measureCta);
   function placeDots() {
     const W = wrap.clientWidth, H = wrap.clientHeight, [sx, sy] = cover();
     SPOTS.forEach((s, i) => {
@@ -163,7 +172,8 @@
       /* тот же сдвиг, что в шейдере, но с обратным знаком: точка едет вместе со своим слоем */
       const ox = tilt.x * (d - 0.45) * STRENGTH * cam.k, oy = tilt.y * (d - 0.45) * STRENGTH * cam.k;
       const px = ((u + ox - cam.cx) / (sx / cam.z) + 0.5) * W;
-      const py = ((v + oy - cam.cy) / (sy / cam.z) + 0.5) * H;
+      let py = ((v + oy - cam.cy) / (sy / cam.z) + 0.5) * H;
+      if (cta && active < 0 && px > cta.l && px < cta.r && py > cta.top - 70) py = cta.top - 70;
       const b = dots[i];
       b.style.transform = `translate(${px}px, ${py}px)`;
       b.style.opacity = px < -20 || px > W + 20 || py < -20 || py > H + 20 ? 0 : 1;
