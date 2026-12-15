@@ -8,6 +8,8 @@ const C = () => CONTENT[lang];
 const get = (path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), C()) ?? '';
 const t = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o[lang] ?? o.en : o);
 const views = (h) => (h.n === 3 ? C().houses.views3 : C().houses.views4);
+/* цвета редкости — как в апке (store.RARITY) */
+const RAR_C = ['#e9e6df', '#4fd07d', '#4f8dff', '#ef4a4f', '#f6c844'];
 const src = (h, i) => `assets/heroes/${h.slug}-${i}.webp`;
 const $ = (id) => document.getElementById(id);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -137,6 +139,41 @@ function hintSpot() {
   };
   place(); addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place);
   document.addEventListener('click', (e) => { if (e.target.closest('[data-lang], .lang')) setTimeout(place, 60); });
+}
+
+/* рулетка редкости: лента запечатанных страниц едет под стрелкой, замедляется и останавливается на выпавшей */
+function roulette() {
+  const P = [40, 30, 20, 7, 3], TILE = 104, WIN = 26, N = 32;
+  const roll = () => { let x = Math.random() * 100; for (let i = 0; i < P.length; i++) { x -= P[i]; if (x < 0) return i; } return 0; };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seen = false, timer = 0;
+  const box = () => document.querySelector('.roul');
+  function spin() {
+    const el = box(); if (!el) return;
+    const track = el.querySelector('.roul__track'), win = el.querySelector('.roul__win'), res = el.querySelector('.roul__res');
+    const r = roll(), names = C().mech.insights.rar;
+    track.innerHTML = Array.from({ length: N }, (_, i) => { const k = i === WIN ? r : roll();
+      return `<img class="roul__tile${i === WIN ? ' roul__tile--win' : ''}" style="--rc:${RAR_C[k]}" src="assets/about/rar-${k}.webp" alt="" draggable="false">`; }).join('');
+    el.classList.remove('is-done'); res.textContent = '';
+    const T = track.firstElementChild.offsetWidth + 14 || TILE;
+    const jit = (Math.random() - 0.5) * (T - 34);
+    const to = -(WIN * T + T / 2 - win.clientWidth / 2 + jit);
+    track.style.transition = 'none'; track.style.transform = 'translateX(0)';
+    track.offsetWidth;
+    if (still) { track.style.transform = `translateX(${to + jit}px)`; done(); return; }
+    track.style.transition = 'transform 4.2s cubic-bezier(.08,.72,.12,1)';
+    track.style.transform = `translateX(${to}px)`;
+    timer = setTimeout(done, 4300);
+    function done() {
+      el.classList.add('is-done'); el.style.setProperty('--res', RAR_C[r]);
+      res.textContent = names[r][0];
+      if (!still) timer = setTimeout(() => { if (seen) spin(); }, 2600);
+    }
+  }
+  const io = new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) { clearTimeout(timer); spin(); } }, { threshold: 0.3 });
+  const watch = () => { const el = box(); if (el) io.observe(el); };
+  watch();
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-lang], .lang')) setTimeout(() => { io.disconnect(); seen = false; watch(); }, 80); });
 }
 
 function mobileBar() {
@@ -332,7 +369,7 @@ function tilt() {
 
 /* ═══════════════ ПОЯВЛЕНИЕ ═══════════════ */
 function reveal() {
-  const els = document.querySelectorAll('.kicker, .h2, .lead, .stats, .essence, .modes, .steps, .mcard, .deck, .epath, .ins2, .coins, .stage, .roster, .who__grid, .world__text, .deco-star');
+  const els = document.querySelectorAll('.kicker, .h2, .lead, .stats, .essence, .modes, .steps, .mcard, .deck, .epath, .ins2, .roul, .coins, .stage, .roster, .who__grid, .world__text, .deco-star');
   els.forEach((el) => el.classList.add('reveal'));
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) {
@@ -374,10 +411,15 @@ const RENDER = {
   insights: (c) => c.mech.insights.list.map((li) => `<li>${li}</li>`).join(''),
   inserts: (c) => {
     const I = c.mech.insights;
-    return `<div class="ibook"><i class="ibook__spine"></i><i class="ibook__pages"></i><i class="ibook__frame"></i>
-      <img src="assets/logo/obitel-mark.svg" alt=""><b>${I.book}</b><small>${I.bookCount}</small></div>` +
-      I.inserts.map(([n, , head, cap], i) => `<figure class="insert insert--${i}"><i class="insert__tape"></i>
+    return `<div class="ibook"><i class="ibook__glow"></i><img class="ibook__art" src="assets/about/insight-book.webp" alt=""><b class="ibook__ready">${I.ready}</b></div>` +
+      I.inserts.map(([n, , head, cap, r], i) => `<figure class="insert insert--${i}" style="--rc:${RAR_C[r]}"><i class="insert__tape"></i>
         <div class="insert__photo"><img src="assets/cards/card-${n}.webp" alt=""></div><p>${head}</p><figcaption>${cap}</figcaption></figure>`).join('');
+  },
+  roul: (c) => {
+    const I = c.mech.insights;
+    return `<div class="roul__head"><span>${I.roulTitle}</span><b class="roul__res"></b></div>
+      <div class="roul__win"><i class="roul__arrow"></i><div class="roul__track"></div></div>
+      <ul class="roul__legend">${I.rar.map(([nm, p], i) => `<li style="--rc:${RAR_C[i]}"><i></i>${nm} <small>${p}%</small></li>`).join('')}</ul>`;
   },
   epath: (c) => {
     const P = c.mech.story.path, GLOW = ['#f4b48a', '#8a6ad8', '#3fa04e', '#9cc4f0', '#eeb0bc', '#d8402e', '#1f9a9a'];
@@ -428,6 +470,7 @@ document.querySelectorAll('.js-play').forEach((a) => (a.href = PLAY_URL));
 applyLang(lang);
 heroFade();
 mobileBar();
+roulette();
 hintSpot();
 deckDrift();
 episodePath();
